@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "site": "running",
-  "generated_at": "2026-11-28T11:06:37.297Z",
-  "latest_activity_date": "2026-11-28",
-  "activity_count": 2045,
-  "source_updated_at": "2026-11-28T11:06:37Z",
-  "data_checksum": "sha256:43ca3baeb26a37ab6437cacbd192edd1564a04fe82d1f2288f1d88cccba70615",
-  "build_version": "6cbc01a",
+  "generated_at": "2026-12-01T03:28:27.408Z",
+  "latest_activity_date": "2026-12-01",
+  "activity_count": 2046,
+  "source_updated_at": "2026-12-01T03:28:27Z",
+  "data_checksum": "sha256:3c036d47337580b1e0e4dcf3c0ad7ffcafd71808701a3b55f67eccc150ec9e6a",
+  "build_version": "9697cb4",
   "status": "ok"
 }
