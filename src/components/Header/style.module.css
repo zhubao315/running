@@ -168,6 +168,19 @@
   background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
+.navX {
+  margin-left: 0.35rem;
+  padding: 0.42rem 0.5rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+}
+
+.navX:hover {
+  color: var(--text);
+}
+
 @media (max-width: 1023px) {
   .inner {
     gap: 0.5rem;
