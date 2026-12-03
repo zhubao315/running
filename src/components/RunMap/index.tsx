@@ -84,7 +84,7 @@ const RunMap = ({
   const countryFill = theme === 'light' ? COUNTRY_FILL_COLOR : 'rgb(148,163,184)';
   const onMove = React.useCallback(({ viewState }: { viewState: IViewState }) => {
     setViewState(viewState);
-  }, []);
+  }, [setViewState]);
   const style: React.CSSProperties = {
     width: '100%',
     height: 'clamp(360px, 48vw, 600px)',

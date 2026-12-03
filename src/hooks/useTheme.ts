@@ -29,7 +29,7 @@ export const readStoredTheme = (): Theme => {
   try {
     const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
     return isTheme(saved) ? saved : DEFAULT_THEME;
-  } catch (error) {
+  } catch {
     // Storage can be blocked (private mode); the page still works.
     return DEFAULT_THEME;
   }
@@ -45,7 +45,7 @@ export const applyTheme = (theme: Theme): void => {
 export const storeTheme = (theme: Theme): void => {
   try {
     window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-  } catch (error) {
+  } catch {
     // A blocked storage must not break the toggle: the theme still changes
     // for this page view, it just is not remembered.
   }

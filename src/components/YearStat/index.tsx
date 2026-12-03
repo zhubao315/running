@@ -19,8 +19,6 @@ const YearStat = ({ year, onClick }: { year: string, onClick: (_year: string) =>
   }
   let sumDistance = 0;
   let streak = 0;
-  let pace = 0; // eslint-disable-line no-unused-vars
-  let paceNullCount = 0; // eslint-disable-line no-unused-vars
   let heartRate = 0;
   let heartRateNullCount = 0;
   let totalMetersAvail = 0;
@@ -28,11 +26,8 @@ const YearStat = ({ year, onClick }: { year: string, onClick: (_year: string) =>
   runs.forEach((run) => {
     sumDistance += run.distance || 0;
     if (run.average_speed) {
-      pace += run.average_speed;
       totalMetersAvail += run.distance || 0;
       totalSecondsAvail += (run.distance || 0) / run.average_speed;
-    } else {
-      paceNullCount++;
     }
     if (run.average_heartrate) {
       heartRate += run.average_heartrate;

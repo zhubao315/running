@@ -181,46 +181,8 @@ a {
   border-radius: var(--radius);
 }
 
-.card-hover:hover {
-  background: var(--card-hover);
-  border-color: var(--border-strong);
-}
-
 .accent {
   color: var(--accent);
-}
-
-.muted {
-  color: var(--muted);
-}
-
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: transparent;
-  font-size: 0.8rem;
-  color: var(--muted);
-  transition:
-    color 0.15s ease,
-    border-color 0.15s ease,
-    background 0.15s ease;
-}
-
-.pill:hover {
-  color: var(--text);
-  border-color: var(--border-strong);
-  background: var(--card-hover);
-}
-
-.pill-active {
-  color: var(--on-accent);
-  background: var(--accent);
-  border-color: var(--accent);
-  font-weight: 600;
 }
 
 .mapboxgl-map {

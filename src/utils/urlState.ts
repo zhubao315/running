@@ -34,7 +34,7 @@ export const readUrlState = (): UrlState => {
       year: year && YEAR.test(year) ? year : null,
       runId: runId && /^\d+$/.test(runId) ? Number(runId) : null,
     };
-  } catch (error) {
+  } catch {
     return { date: null, year: null, runId: null };
   }
 };
@@ -60,7 +60,7 @@ export const writeUrlState = (state: {
         : String(state.runId)
     );
     window.history.replaceState({}, '', url.toString());
-  } catch (error) {
+  } catch {
     // A blocked history API must never break the page.
   }
 };

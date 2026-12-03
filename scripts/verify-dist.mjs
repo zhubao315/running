@@ -66,12 +66,10 @@ const prefix = localHrefs.length
       })
       .join('/')
   : '';
-let missingAssets = 0;
 for (const href of localHrefs) {
   const relative = href.split('?')[0].slice(prefix.length).replace(/^\//, '');
   const file = path.join(dist, relative);
   if (!existsSync(file)) {
-    missingAssets += 1;
     fail(`dist is missing an asset the page asks for: ${href}`);
   }
 }

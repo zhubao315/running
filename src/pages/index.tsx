@@ -297,7 +297,7 @@ const Index = () => {
       });
     }, 260);
     return () => window.clearTimeout(timer);
-  }, [selectedRun?.run_id]);
+  }, [selectedRun]);
 
   const mapTitle = useMemo(() => {
     // While a year's geometry is still on its way the map would otherwise show
