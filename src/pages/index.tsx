@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { FeatureCollection, LineString } from 'geojson';
 import Layout from '@/components/Layout';
 import JourneyStats from '@/components/JourneyStats';
-import RunMap from '@/components/RunMap';
+// Map library (maplibre-gl) is loaded async as its own chunk, off the critical path.
+const RunMap = lazy(() => import('@/components/RunMap'));
 import RunTable from '@/components/RunTable';
 import TerrainCard from '@/components/TerrainCard';
 import RunningDashboard from '@/components/RunningDashboard';
@@ -389,16 +390,29 @@ const Index = () => {
 
         <div className="space-y-4">
           <div className="card overflow-hidden">
-            <RunMap
-              title={mapTitle}
-              viewState={viewState}
-              geoData={geoData}
-              setViewState={setViewState}
-              changeYear={(year) =>
-                selectYear(year === 'Total' ? 'all' : year)
+            <Suspense
+              fallback={
+                <div
+                  aria-busy="true"
+                  aria-label="地图加载中"
+                  style={{
+                    height: 'clamp(360px, 48vw, 600px)',
+                    background: 'var(--border, #1e293b)',
+                  }}
+                />
               }
-              thisYear={selectedYear === 'all' ? 'Total' : selectedYear}
-            />
+            >
+              <RunMap
+                title={mapTitle}
+                viewState={viewState}
+                geoData={geoData}
+                setViewState={setViewState}
+                changeYear={(year) =>
+                  selectYear(year === 'Total' ? 'all' : year)
+                }
+                thisYear={selectedYear === 'all' ? 'Total' : selectedYear}
+              />
+            </Suspense>
           </div>
 
           <div ref={terrainRef} className="scroll-mt-20">

@@ -206,7 +206,9 @@ button.geoCell:hover {
 
 .periodSeg {
   flex-basis: 0;
-  min-width: 12px;
+  /* WCAG 2.5.8 touch target: keep segments at least 24 CSS pixels. */
+  min-inline-size: 24px;
+  min-block-size: 24px;
   border: 0;
   padding: 0;
   cursor: pointer;

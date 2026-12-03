@@ -740,6 +740,9 @@
 }
 
 button.day {
+  /* WCAG 2.5.8: at least 24x24 target, enlarged via min-* so content can grow it. */
+  min-inline-size: 24px;
+  min-block-size: 24px;
   cursor: pointer;
   transition: filter 120ms ease, outline-color 120ms ease;
 }
@@ -753,12 +756,13 @@ button.day:hover {
 }
 
 .dayEmpty {
-  color: color-mix(in srgb, var(--muted) 45%, transparent);
+  /* Opaque token keeps contrast >= 4.5:1 in both themes. */
+  color: var(--muted);
 }
 
 .dayLevel1 {
   background: color-mix(in srgb, var(--accent) 10%, transparent);
-  color: color-mix(in srgb, var(--text) 72%, transparent);
+  color: var(--text);
 }
 
 .dayLevel2 {
