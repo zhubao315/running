@@ -199,7 +199,6 @@ def main():
         print("No --drop spec given; nothing to do.")
         return 0
 
-    # --- JSON ---
     with open(args.json) as f:
         activities = json.load(f)
     json_changed = 0
@@ -236,7 +235,6 @@ def main():
             json.dump(activities, f)
     print(f"JSON: {json_changed} activity(ies) cleaned")
 
-    # --- DB ---
     try:
         con = sqlite3.connect(args.db)
         cur = con.cursor()
@@ -259,8 +257,7 @@ def main():
                 print(f"  db: run_id={rid}: drop {changed_pts} point(s) total")
                 if not args.dry_run:
                     cur.execute(
-                        "UPDATE activities SET summary_polyline = ? "
-                        "WHERE run_id = ?",
+                        "UPDATE activities SET summary_polyline = ? WHERE run_id = ?",
                         (new, rid),
                     )
                 db_changed += 1

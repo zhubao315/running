@@ -89,9 +89,7 @@ def main():
 
     print(f"repair: {repaired} run_id(s) restored from the DB")
     for run_id, truth in drifted[:10]:
-        print(
-            f"repair: not a precision loss, left alone: JSON {run_id} " f"vs DB {truth}"
-        )
+        print(f"repair: not a precision loss, left alone: JSON {run_id} vs DB {truth}")
     if len(drifted) > 10:
         print(f"repair: ... and {len(drifted) - 10} more drifts")
     for run_id in unpaired[:10]:

@@ -53,22 +53,15 @@ const localHrefs = hrefs.filter(
     !href.startsWith('#') &&
     /\.[a-z0-9]+$/i.test(href.split('?')[0])
 );
-const prefix = localHrefs.length
-  ? localHrefs
-      .map((href) => href.split('?')[0].split('/'))
-      .reduce((acc, parts) => {
-        const out = [];
-        for (let i = 0; i < acc.length && i < parts.length; i += 1) {
-          if (acc[i] !== parts[i]) break;
-          out.push(acc[i]);
-        }
-        return out;
-      })
-      .join('/')
-  : '';
+// GitHub Pages publishes each repo at /<site>/, while dist/ itself is flat.
+// Use the documented site key instead of guessing a common URL prefix: the
+// module script may be root-relative while brand assets carry /<site>/.
+const SITE = process.env.SITE_SPORT || 'running';
+const prefix = `/${SITE}`;
 let missingAssets = 0;
 for (const href of localHrefs) {
-  const relative = href.split('?')[0].slice(prefix.length).replace(/^\//, '');
+  const clean = href.split('?')[0];
+  const relative = (clean.startsWith(prefix) ? clean.slice(prefix.length) : clean).replace(/^\//, '');
   const file = path.join(dist, relative);
   if (!existsSync(file)) {
     missingAssets += 1;
@@ -105,7 +98,6 @@ if (existsSync(assetDir)) {
 // running site's sentences and the hiking site the old running template, so
 // the wording itself is a regression test: the right sentences have to be
 // there, and the other sports' have not.
-const SITE = process.env.SITE_SPORT || 'running';
 const SPORT_CN = { running: '跑步', cycling: '骑行', hiking: '徒步' };
 const OTHERS = ['running', 'cycling', 'hiking'].filter((s) => s !== SITE);
 
