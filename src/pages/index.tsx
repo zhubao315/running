@@ -10,6 +10,8 @@ import RunningDashboard from '@/components/RunningDashboard';
 import DayDetail from '@/components/RunningDashboard/DayDetail';
 import CareerHeatmap from '@/components/RunningDashboard/CareerHeatmap';
 import ProvinceMap from '@/components/RunningDashboard/ProvinceMap';
+import TrackWall from '@/components/RunningDashboard/TrackWall';
+import ExportableCard from '@/components/RunningDashboard/ExportableCard';
 import RunCalendar from '@/components/RunningDashboard/RunCalendar';
 import SectionHeader from '@/components/RunningDashboard/SectionHeader';
 import TrainingAnalysis from '@/components/RunningDashboard/TrainingAnalysis';
@@ -376,16 +378,24 @@ const Index = () => {
       </section>
 
       <section id="provinces" className={styles.section}>
-        <div className="card p-4 lg:p-6">
+        <ExportableCard filename="provinces">
           <ProvinceMap
             runs={baseRuns}
             activeProvince={
               quickFilter?.kind === 'province' ? quickFilter.value : null
             }
-            onSelectProvince={(province) => selectQuickFilter('province', province)}
+            onSelectProvince={(province) =>
+              selectQuickFilter('province', province)
+            }
             onClearProvince={clearScope}
           />
-        </div>
+        </ExportableCard>
+      </section>
+
+      <section id="wall" className={styles.section}>
+        <ExportableCard filename="trackwall">
+          <TrackWall runs={runs} onSelectRun={selectRun} />
+        </ExportableCard>
       </section>
 
       <section id="training" className={styles.section}>
@@ -457,7 +467,7 @@ const Index = () => {
       </section>
 
       <section id="heatmap" className={styles.section}>
-        <div className="card p-4 lg:p-6">
+        <ExportableCard filename="heatmap">
           <CareerHeatmap
             runs={baseRuns}
             year={calendarYear}
@@ -466,7 +476,7 @@ const Index = () => {
             onSelectYear={selectYear}
             onSelectDate={selectDate}
           />
-        </div>
+        </ExportableCard>
       </section>
 
       <section id="calendar" className={styles.section}>
