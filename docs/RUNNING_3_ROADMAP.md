@@ -40,16 +40,16 @@
 - [ ] **格式化统一**：按字典 §5 表收敛到 `format.ts` 一套；删除 `utils.ts` 旧格式化与散落 toFixed/千分位实现（调用点全替换）。
 - [ ] **streak 单一口径**：引擎按 `start_date_local` 计算为唯一权威；`run.streak` 数据字段退化为兼容显示或删除。
 - [ ] **地理聚合单轨**：`computeGeo` 为唯一实现，删 useActivities 内旧聚合。
-- [ ] **PB 引擎升级（字典 §3 新定义）**：5K/10K/半马/全马增「距离窗口实际纪录」+ GPS 漂移过滤（配速 3–8 min/km 带、polyline 存在），与现有估算列并排「实际/估算」。
+- [x] **PB 引擎升级（字典 §3 新定义）**（adb747cd：buildPersonalBests＋「官方距离实测」卡）：5K/10K/半马/全马增「距离窗口实际纪录」+ GPS 漂移过滤（配速 3–8 min/km 带、polyline 存在），与现有估算列并排「实际/估算」。
 - [ ] **测试扩张**：分桶边界（跨年周/闰年/月初月末）、心率分箱边界、PB 窗口与漂移过滤、格式化兜底——目标 `tests/` 覆盖引擎全部公开函数；CI 仍只跑 `pnpm ci`（不加时长负担）。
-- [ ] world GeoJSON 摘出首屏：`geoJsonForMap` 改为随 RunMap 动态 import（**验收后 eager JS 应 −≈200KB min**）。
+- [x] world GeoJSON 摘出首屏（8a809f49：utils/mapGeo.ts 动态 import，RunMap 缩到全球视野才拉 world）：`geoJsonForMap` 改为随 RunMap 动态 import（**验收后 eager JS 应 −≈200KB min**）。
 
 **验收**：改造前后同一时刻的 career-summary/yearly-summary/日历/所有 KPI 卡数字**逐字节一致**（口径变更仅限字典已登记的 PB 新增列与爬升回填）；`pnpm ci` 绿；首屏 eager gzip 下降且写入 perf-baseline；组件内 grep 不再出现 Σ、toFixed、硬编码心率阈值。
 
 ## Phase 2 · 训练能力（Personal Running Intelligence 主体，约 3–4 个会话）
 
-- [ ] **goals 目标体系**：`src/config/goals.ts`（年/月/周，km 或小时，含启用开关）；CoreMetrics 下方新增三张进度卡（本周期 vs 目标、时间进度对照、去年同期虚影）——只读引擎数据，无新依赖。
-- [ ] **CareerHeatmap 多年贡献热力图**：GitHub 式日格（单年 + 滚动多年窗口起步，'all' 后置）；数据走 `buildDayMap`；色阶用 brand-tokens running accent 衍生，遵守 DESIGN.md 禁则；点击日格 → 现有 DayDetail 深链。
+- [x] **goals 目标体系**（6f42c9aa：落地为双目标进度条卡 GoalsCard＋季度主题 chip，非三卡）：`src/config/goals.ts`（年/月/周，km 或小时，含启用开关）；CoreMetrics 下方新增三张进度卡（本周期 vs 目标、时间进度对照、去年同期虚影）——只读引擎数据，无新依赖。
+- [x] **CareerHeatmap 多年贡献热力图**（4e73e370：单年＋全部年份两模式）：GitHub 式日格（单年 + 滚动多年窗口起步，'all' 后置）；数据走 `buildDayMap`；色阶用 brand-tokens running accent 衍生，遵守 DESIGN.md 禁则；点击日格 → 现有 DayDetail 深链。
 - [ ] **配速进化**：同距离带（5–10K/10–半马/半马–全马）年度加权配速对比（引擎新函数，字典登记）；只用移动时间口径，缺心率不影响。
 - [ ] **训练一致性**：周跑量变异系数、月度出勤率、长距离占比（>50% 月跑量的单条占比）——全部纯函数入引擎并补单测。
 - [ ] 心率趋势（仅 30.8% 覆盖的诚实版）：按年「有心率记录的均值 ± 覆盖率」折线，覆盖率 <30% 的年份灰显。
@@ -58,11 +58,11 @@
 
 ## Phase 3 · 空间与探索（约 2–3 个会话）
 
-- [ ] **ProvinceMap**：纯 SVG 省 choropleth（按活动数着色，hover 省名+次数，点击省 → RunMap 过滤联动）；省界 GeoJSON 懒加载（吸取 utils.ts 静态 import 教训，禁止进 eager 链）；省解析复用本地 location 解析链（location_resolved/location_country 兼容三种格式）。
+- [x] **ProvinceMap**（8a809f49：按累计 km 绝对档位 0.5/10/50/200/1000 着色；点击→全站 province 快筛而非仅 RunMap）：纯 SVG 省 choropleth（按活动数着色，hover 省名+次数，点击省 → RunMap 过滤联动）；省界 GeoJSON 懒加载（吸取 utils.ts 静态 import 教训，禁止进 eager 链）；省解析复用本地 location 解析链（location_resolved/location_country 兼容三种格式）。
 - [ ] **RunTable 距离筛选 chips**（≥10/20/40km）+ quickFilter/selectedMetric **写入 URL**（urlState 扩展 + 深链校验）。
 - [ ] **日历选中自动切月**（选中活动所在月自动导航）。
-- [ ] **PNG 导出（exportCard）**：热力图、YearTrend、PB 卡三类，`html-to-image`（唯一新增依赖，pixelRatio 2，导出遵守当前主题）；先做热力图一张验证。
-- [ ] **TrackWall 轨迹墙（二期）**：按年分片取 polyline 渲 SVG 缩略墙 + 年份筛选；起终点聚类 Worker 后置到墙稳定后；整墙导出复用 exportCard。
+- [x] **PNG 导出（exportCard）**（2ebcb6d3：goals/heatmap/provinces/wall 四卡 ExportableCard；YearTrend/PB 卡暂未接）：热力图、YearTrend、PB 卡三类，`html-to-image`（唯一新增依赖，pixelRatio 2，导出遵守当前主题）；先做热力图一张验证。
+- [x] **TrackWall 轨迹墙（二期）**（2ebcb6d3＋e2634ec0 修 tick 依赖；聚类 Worker 仍后置）：按年分片取 polyline 渲 SVG 缩略墙 + 年份筛选；起终点聚类 Worker 后置到墙稳定后；整墙导出复用 exportCard。
 
 **验收**：ProvinceMap 点击联动与 URL 深链可分享复现；chips 筛选后所有卡/图/表口径同步变化且与引擎对账一致；导出 PNG 无 CORS/字体缺失；新增路由级懒加载不拖累首屏（perf-baseline 复测 ±3% 内）。
 
