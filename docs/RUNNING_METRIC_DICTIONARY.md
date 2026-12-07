@@ -74,8 +74,12 @@
 | **心率区间** | 固定阈值分箱：Z1 <120 / Z2 120–139 / Z3 140–154 / Z4 155–169 / Z5 ≥170（仅 average_heartrate，非区间数据；覆盖率注记必显） | `TrainingAnalysis:209-235` 内联常量 | **阈值表进引擎/配置**，UI 引用；阈值调整属口径变更，需同步改本字典 |
 | 强度比例 | 轻 <140 / 中 140–159 / 重 ≥160 bpm（同上仅均值可用） | 同上内联 | 同上 |
 | 心率覆盖率 | `有 HR 条数 / 范围条数`，展示于相关图卡 | CoreMetrics:54-56、TrainingAnalysis:282+ | 引擎 |
-| **PB（距离窗口纪录）** | 对 5K/10K/半马/全马：在 `[目标×0.98, 目标×1.05]` 距离窗口内取 `moving_time` 最小（3.0 新增；替换现有「按平均速度外推」的 PR 估算或并排显示「实际/估算」两列） | 现为估算（JourneyStats:182-191） | 引擎 PB 模块 + GPS 漂移过滤 |
-| 爬升纪录 | `max(climb_terrain)` 及单日/单月累计上限 | **未实现**（UI 占位「—」，与数据矛盾，待回填） | 引擎 |
+| **PB（距离窗口纪录）** | 对 5K/10K/半马/全马：在 `[目标×0.98, 目标×1.05]` 距离窗口内取 `moving_time` 最小；**GPS 漂移过滤**＝必须有轨迹（`has_track` 或 polyline）且整体配速在 3:00–8:00 /km 安全带；无候选显示「—」不估算 | ✅ 已实现：`runningStats.buildPersonalBests` + JourneyStats「官方距离实测」卡（与旧「最快时间估算」卡并列，语义分离） | 单测覆盖窗口/漂移/无轨迹路径 |
+| 爬升纪录 | `max(climb_terrain)`（3D 地形实测回填 1768 条，非设备原生上报，披露随卡显示） | ✅ 已实现：JourneyStats PB 卡「最大单次爬升」；单日/单月累计上限暂无卡片、未实现 | 引擎 |
+| **年度目标进度** | 基础目标 1,600 km/年、奋斗目标=次年年号 km（`src/config/goals.ts` 唯一配置源）；asOf 用真实日历（进行中=今天，收官年=12-31）；去年同期＝同月同日窗；全年预计仅当年进度 ≥15% 才给；无去年数据 `null`→「—」 | ✅ 已实现：`runningStats.computeGoalProgress` + GoalsCard（季度主题按计划第三版） | 只认全量 career：城市/类型快筛不改年度事实 |
+| 贡献热力图 | 复用 `calendarLevel` 六级色阶；周一为首列、周为列；「全部年份」为逐年轻量总览；今日描边按 Asia/Shanghai | ✅ 已实现：`CareerHeatmap`（点击日格→selectDate 深链） | 单年与日历同口径 |
+| 省级足迹 | 按 `locationForRun().province` 精确解析聚合（非字符串包含）；着色为绝对档位 0.5/10/50/200/1,000 km；点击省→`quickFilter kind='province'` 全站联动 | ✅ 已实现：`runningStats.computeProvinceStats` + `ProvinceMap`（省界懒加载 `utils/mapGeo.ts`） | 海外/无法定位记录不参与着色并在卡内披露 |
+| 轨迹墙 | 按年 tab；几何走 tracks 分片按需拉取；每卡统一比例绘入 100×100 视窗、>300 点抽稀；无 GPS 虚线占位 | ✅ 已实现：`TrackWall`（点击→selectRun 地图/地形） | 进度文案 n/m 为「已绘制/有几何」 |
 | 地理足迹 | 国家/省/市 distinct 计数；城市榜按距离排序（**按 km 累加**，与旧 useActivities 按米累加二选一，统一用 computeGeo） | 双轨：`useActivities:10-47` vs `runningStats.computeGeo` | `computeGeo` 为唯一 |
 | 覆盖率类（爬升烘焙/轨迹/地点） | 有值条数占比，在「数据说明」区披露 | RunningDashboard/index:69-85 | 保持并移入引擎 |
 
