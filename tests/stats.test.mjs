@@ -26,6 +26,7 @@ const {
   filterRunsByScope,
   formatPaceSeconds,
   formatDurationLong,
+  computeGoalProgress,
 } = stats;
 
 const act = (over = {}) => ({
@@ -122,4 +123,59 @@ test('格式化函数对 null / 非法值返回 —', () => {
   assert.equal(formatDurationLong(null), '—');
   assert.equal(formatDurationLong(-1), '—');
   assert.equal(formatPaceSeconds(330), `5'30"`);
+});
+
+test('computeGoalProgress 进行中：YTD、同期去年、按当前节奏预计', () => {
+  const runs = buildDataset([
+    // 2025 同期对比样本
+    act({ run_id: 1, start_date_local: '2025-03-10 08:00:00', distance: 10000 }),
+    act({ run_id: 2, start_date_local: '2025-03-20 08:00:00', distance: 20000 }),
+    // 2026 进度样本：截至 6-30 累计 50 km
+    act({ run_id: 3, start_date_local: '2026-01-15 08:00:00', distance: 30000 }),
+    act({ run_id: 4, start_date_local: '2026-06-30 08:00:00', distance: 20000 }),
+    // 2026-06-30 之后，asOf 之前不计入
+    act({ run_id: 5, start_date_local: '2026-08-01 08:00:00', distance: 99000 }),
+  ]).runs;
+
+  const goal = { baseKm: 100, stretchKm: 110, themes: ['a', 'b', 'c', 'd'] };
+  const p = computeGoalProgress(runs, 2026, goal, new Date('2026-06-30T12:00:00'));
+
+  assert.ok(p);
+  assert.equal(p.complete, false);
+  assert.equal(Math.round(p.ytdKm), 50); // 30 + 20
+  assert.equal(p.count, 2);
+  assert.equal(p.activeDays, 2);
+  assert.equal(Math.round(p.samePeriodLastYearKm ?? 0), 30); // 去年 6-30 前：3-10 的 10 + 3-20 的 20
+  // 上半年 ≈ 50%，预计全年 ≈ 100 km
+  assert.ok(p.timePct > 0.49 && p.timePct < 0.51);
+  assert.ok(Math.abs((p.projectedKm ?? 0) - 100) < 2);
+  assert.equal(Math.round(p.remainingBaseKm), 50);
+  assert.equal(Math.round(p.remainingStretchKm), 60);
+  assert.ok(p.remainingWeeks >= 25 && p.remainingWeeks <= 27);
+});
+
+test('computeGoalProgress 收官年与无去年数据：同期为 null，complete 为真', () => {
+  const runs = buildDataset([
+    act({ run_id: 1, start_date_local: '2026-02-10 08:00:00', distance: 15000 }),
+    act({ run_id: 2, start_date_local: '2026-12-31 08:00:00', distance: 15000 }),
+  ]).runs;
+  const goal = { baseKm: 100, stretchKm: 110 };
+  // 站在 2027 看 2026：全年收官
+  const p = computeGoalProgress(runs, 2026, goal, new Date('2027-05-01T12:00:00'));
+  assert.ok(p);
+  assert.equal(p.complete, true);
+  assert.equal(Math.round(p.ytdKm), 30);
+  assert.equal(p.timePct, 1);
+  // 2025 无任何记录 → 去年同期为 null，不猜 0
+  assert.equal(p.samePeriodLastYearKm, null);
+  // 未来年份还没开始 → null
+  assert.equal(
+    computeGoalProgress(runs, 2030, goal, new Date('2026-06-30T12:00:00')),
+    null
+  );
+  // 该年无记录 → null
+  assert.equal(
+    computeGoalProgress(runs, 2019, goal, new Date('2026-06-30T12:00:00')),
+    null
+  );
 });

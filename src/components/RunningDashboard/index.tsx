@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import Profile from './Profile';
 import CoreMetrics from './CoreMetrics';
+import GoalsCard from './GoalsCard';
 import YearTrend from './YearTrend';
 import {
   buildYearSeries,
@@ -169,6 +170,17 @@ const RunningDashboard = ({
       </nav>
 
       <CoreMetrics totals={scopeTotals} scope={scopeText} />
+
+      <GoalsCard
+        runs={runs}
+        year={
+          scope.year === 'all'
+            ? yearSeries.length
+              ? yearSeries[yearSeries.length - 1].year
+              : null
+            : Number(scope.year)
+        }
+      />
 
       <YearTrend
         series={yearSeries}

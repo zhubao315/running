@@ -3,6 +3,7 @@ import {
   convertMovingTime2Sec,
   locationForRun,
 } from '@/utils/utils';
+import type { YearGoal } from '@/config/goals';
 
 /**
  * Single source of truth for every number on the dashboard.
@@ -290,6 +291,105 @@ export const buildDayMap = (
     map.set(date, { date, runs: dayRuns, ...computeTotals(dayRuns) });
   });
   return map;
+};
+
+/**
+ * Annual goal progress. Progress is measured against the real calendar, not
+ * a fictional "average day": `asOfDate` is today while the goal year is in
+ * progress and Dec 31 for a year already behind us, so a finished year reads
+ * as final. The last-year comparison uses the same month/day window on
+ * purpose, and a year without prior-year data yields `null` — never zero.
+ */
+export interface GoalProgress {
+  year: number;
+  baseKm: number;
+  stretchKm: number;
+  ytdKm: number;
+  count: number;
+  activeDays: number;
+  daysInYear: number;
+  /** `YYYY-MM-DD` the progress is measured at. */
+  asOfDate: string;
+  /** True when the whole goal year lies in the past. */
+  complete: boolean;
+  /** Elapsed fraction of the year (0..1) at `asOfDate`. */
+  timePct: number;
+  /** Kilometres the previous year had by the same month/day, or null. */
+  samePeriodLastYearKm: number | null;
+  /** YTD pace projected to Dec 31; null before 15% of the year has passed. */
+  projectedKm: number | null;
+  remainingBaseKm: number;
+  remainingStretchKm: number;
+  remainingWeeks: number;
+}
+
+const isLeapYear = (year: number): boolean =>
+  (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+
+const dayOfYear = (isoDate: string): number =>
+  Math.floor(
+    (Date.parse(`${isoDate}T00:00:00Z`) -
+      Date.parse(`${isoDate.slice(0, 4)}-01-01T00:00:00Z`)) /
+      86400000
+  ) + 1;
+
+export const computeGoalProgress = (
+  runs: readonly RunRecord[],
+  year: number,
+  goal: YearGoal,
+  today: Date = new Date()
+): GoalProgress | null => {
+  const yearRuns = runs.filter((run) => run.year === year);
+  if (!yearRuns.length) return null;
+
+  const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+    .toISOString()
+    .slice(0, 10);
+  if (localToday < `${year}-01-01`) return null; // the year has not started
+  const endOfYear = `${year}-12-31`;
+  const asOfDate = localToday > endOfYear ? endOfYear : localToday;
+  const complete = asOfDate === endOfYear;
+  const daysInYear = isLeapYear(year) ? 366 : 365;
+
+  let ytdKm = 0;
+  let count = 0;
+  const activeDays = new Set<string>();
+  for (const run of yearRuns) {
+    if (run.date > asOfDate) continue;
+    ytdKm += run.distanceKm;
+    count += 1;
+    activeDays.add(run.date);
+  }
+
+  const asOfMonth = Number(asOfDate.slice(5, 7));
+  const asOfMonthDay = Number(asOfDate.slice(8, 10));
+  let samePeriodLastYearKm: number | null = null;
+  for (const run of runs) {
+    if (run.year !== year - 1) continue;
+    if (samePeriodLastYearKm === null) samePeriodLastYearKm = 0;
+    if (run.month < asOfMonth || (run.month === asOfMonth && run.day <= asOfMonthDay))
+      samePeriodLastYearKm += run.distanceKm;
+  }
+
+  const daysElapsed = dayOfYear(asOfDate);
+
+  return {
+    year,
+    baseKm: goal.baseKm,
+    stretchKm: goal.stretchKm,
+    ytdKm,
+    count,
+    activeDays: activeDays.size,
+    daysInYear,
+    asOfDate,
+    complete,
+    timePct: daysElapsed / daysInYear,
+    samePeriodLastYearKm,
+    projectedKm: daysElapsed / daysInYear >= 0.15 ? ytdKm / (daysElapsed / daysInYear) : null,
+    remainingBaseKm: Math.max(0, goal.baseKm - ytdKm),
+    remainingStretchKm: Math.max(0, goal.stretchKm - ytdKm),
+    remainingWeeks: Math.max(0, Math.ceil((daysInYear - daysElapsed) / 7)),
+  };
 };
 
 export const daysInMonth = (year: number, month: number): number =>
