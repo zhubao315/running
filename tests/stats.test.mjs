@@ -179,3 +179,75 @@ test('computeGoalProgress 收官年与无去年数据：同期为 null，complet
     null
   );
 });
+
+test('buildPersonalBests 距离窗口 + GPS 漂移过滤', () => {
+  const track = { summary_polyline: 'a'.repeat(30) };
+  const runs = buildDataset([
+    // 全马窗口 41.35–44.3km：窗口内 4:00:00 是真 PB
+    act({
+      run_id: 1,
+      start_date_local: '2026-09-25 07:00:00',
+      distance: 42240,
+      moving_time: '3:59:08',
+      average_speed: 42240 / (3 * 3600 + 59 * 60 + 8),
+      ...track,
+    }),
+    // 更慢但同样在窗口内 → 不夺标
+    act({
+      run_id: 2,
+      start_date_local: '2025-03-02 07:00:00',
+      distance: 42000,
+      moving_time: '4:20:00',
+      average_speed: 42000 / (4 * 3600 + 20 * 60),
+      ...track,
+    }),
+    // 窗口外（50km 超马配速很好）→ 不收
+    act({
+      run_id: 3,
+      start_date_local: '2025-06-01 07:00:00',
+      distance: 50000,
+      moving_time: '4:00:00',
+      average_speed: 50000 / 14400,
+      ...track,
+    }),
+    // 窗口内但配速快出安全带（漂移造出的幻影 10K）→ 不收
+    act({
+      run_id: 4,
+      start_date_local: '2025-08-01 07:00:00',
+      distance: 10100,
+      moving_time: '0:25:00',
+      average_speed: 10100 / 1500,
+      ...track,
+    }),
+    // 窗口内、配速正常但无轨迹 → 无法验证，不收
+    act({
+      run_id: 5,
+      start_date_local: '2025-09-01 07:00:00',
+      distance: 10050,
+      moving_time: '0:50:00',
+      average_speed: 10050 / 3000,
+    }),
+    // 真 10K 纪录
+    act({
+      run_id: 6,
+      start_date_local: '2026-04-18 07:00:00',
+      distance: 10000,
+      moving_time: '0:47:30',
+      average_speed: 10000 / 2850,
+      ...track,
+    }),
+  ]).runs;
+
+  const pbs = stats.buildPersonalBests(runs);
+  assert.equal(pbs.length, 4);
+  const full = pbs.find((p) => p && p.meters === 42195);
+  const ten = pbs.find((p) => p && p.meters === 10000);
+  assert.ok(full && full.seconds === 3 * 3600 + 59 * 60 + 8);
+  assert.equal(full.run.run_id, 1);
+  assert.ok(ten && ten.seconds === 2850);
+  assert.equal(ten.run.run_id, 6);
+  // 5K 与半马窗口内没有合格记录 → null，不编数
+  assert.equal(pbs.find((p) => p && p.meters === 5000), undefined);
+  assert.equal(pbs[0], null);
+  assert.equal(pbs[2], null);
+});

@@ -392,6 +392,74 @@ export const computeGoalProgress = (
   };
 };
 
+/**
+ * Actual distance-window personal bests (metrics dictionary §3). A candidate
+ * must run within 98%–105% of the official distance — the lower band lets a
+ * park loop that falls slightly short compete, the upper absorbs watch
+ * overshoot. GPS drift inflates distance into phantom personal bests, so a
+ * candidate needs a track and an overall pace inside 3:00–8:00 /km. No
+ * candidate yields `null`; the UI renders 「—」, never an estimate.
+ */
+export interface PersonalBest {
+  meters: number;
+  label: string;
+  seconds: number;
+  distanceKm: number;
+  paceSecondsPerKm: number;
+  date: string;
+  run: Activity;
+}
+
+export const PB_TARGETS = [
+  { meters: 5000, label: '5K' },
+  { meters: 10000, label: '10K' },
+  { meters: 21097.5, label: 'Half Marathon' },
+  { meters: 42195, label: 'Full Marathon' },
+];
+
+const PB_PACE_BAND: [number, number] = [180, 480];
+
+export const buildPersonalBests = (
+  activities: readonly Activity[]
+): Array<PersonalBest | null> =>
+  PB_TARGETS.map(({ meters, label }) => {
+    let best: PersonalBest | null = null;
+    for (const activity of activities) {
+      if (!/^run$/i.test(activity.type || '')) continue;
+      const distanceKm = activity.distance / 1000;
+      if (distanceKm < (meters / 1000) * 0.98) continue;
+      if (distanceKm > (meters / 1000) * 1.05) continue;
+
+      const seconds = convertMovingTime2Sec(activity.moving_time);
+      if (!Number.isFinite(seconds) || seconds <= 0) continue;
+
+      const paceSecondsPerKm = seconds / distanceKm;
+      if (
+        paceSecondsPerKm < PB_PACE_BAND[0] ||
+        paceSecondsPerKm > PB_PACE_BAND[1]
+      )
+        continue;
+
+      const hasTrack =
+        activity.has_track === true ||
+        (activity.summary_polyline?.length ?? 0) > 20;
+      if (!hasTrack) continue;
+
+      if (!best || seconds < best.seconds) {
+        best = {
+          meters,
+          label,
+          seconds,
+          distanceKm,
+          paceSecondsPerKm,
+          date: activity.start_date_local.slice(0, 10),
+          run: activity,
+        };
+      }
+    }
+    return best;
+  });
+
 export const daysInMonth = (year: number, month: number): number =>
   new Date(year, month, 0).getDate();
 

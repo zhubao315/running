@@ -2,7 +2,11 @@ import { useMemo, useState } from 'react';
 import useActivities from '@/hooks/useActivities';
 import { RUN_TITLES } from '@/utils/const';
 import { Activity, convertMovingTime2Sec, formatPace } from '@/utils/utils';
-import { formatNumber } from '@/utils/runningStats';
+import {
+  buildPersonalBests,
+  formatNumber,
+  PB_TARGETS,
+} from '@/utils/runningStats';
 import SectionHeader from '@/components/RunningDashboard/SectionHeader';
 import styles from './style.module.css';
 
@@ -189,6 +193,22 @@ const JourneyStats = ({ changeCity, changeTitle, onViewRun }: IJourneyStatsProps
       }))
       .sort((a, b) => a.estimated - b.estimated);
   }, [selectedFastDistance, validRuns]);
+
+  // Official-distance bests: actual times only, guarded by the engine's
+  // GPS-drift rules (track required, sane overall pace). The estimated
+  // "Fastest Times" card below stays as the separate view it always was.
+  const personalBests = useMemo(
+    () => buildPersonalBests(validRuns),
+    [validRuns]
+  );
+  const bestClimb = useMemo(() => {
+    let best: { run: Activity; climb: number } | null = null;
+    for (const run of validRuns) {
+      const climb = run.climb_terrain ?? 0;
+      if (climb > 0 && (!best || climb > best.climb)) best = { run, climb };
+    }
+    return best;
+  }, [validRuns]);
 
   const races = [
     {
@@ -432,27 +452,115 @@ const JourneyStats = ({ changeCity, changeTitle, onViewRun }: IJourneyStatsProps
                   <span className={styles.recordDate}>{r.date}</span>
                 </button>
               ))}
-              <div
-                className={styles.recordRowDisabled}
-                aria-disabled="true"
-                title="设备未提供爬升字段，不做估算"
-              >
-                <span className={styles.recordLabel}>
-                  最大单次爬升 / Max Elevation Gain
-                </span>
-                <span className={styles.recordValue}>—</span>
-                <span className={styles.recordDate}>未提供</span>
-                <span className={styles.recordDisabledCaption}>
-                  设备未提供爬升字段，不做估算
-                </span>
-              </div>
+              {bestClimb ? (
+                <button
+                  type="button"
+                  className={styles.recordRowButton}
+                  onClick={() =>
+                    setSelectedPb((current) =>
+                      current?.run.run_id === bestClimb.run.run_id &&
+                      current?.label === '最大单次爬升'
+                        ? null
+                        : {
+                            label: '最大单次爬升 / Max Elevation Gain',
+                            value: `${bestClimb.climb.toFixed(1)} m`,
+                            date: bestClimb.run.start_date_local.slice(0, 10),
+                            run: bestClimb.run,
+                          }
+                    )
+                  }
+                  aria-pressed={
+                    selectedPb?.run.run_id === bestClimb.run.run_id &&
+                    selectedPb?.label === '最大单次爬升'
+                  }
+                >
+                  <span className={styles.recordLabel}>
+                    最大单次爬升 / Max Elevation Gain
+                  </span>
+                  <span className={styles.recordValue}>
+                    {bestClimb.climb.toFixed(1)} m
+                  </span>
+                  <span className={styles.recordDate}>
+                    {bestClimb.run.start_date_local.slice(0, 10)}
+                  </span>
+                </button>
+              ) : (
+                <div
+                  className={styles.recordRowDisabled}
+                  aria-disabled="true"
+                  title="尚无带 3D 地形数据的记录"
+                >
+                  <span className={styles.recordLabel}>
+                    最大单次爬升 / Max Elevation Gain
+                  </span>
+                  <span className={styles.recordValue}>—</span>
+                  <span className={styles.recordDate}>暂无数据</span>
+                  <span className={styles.recordDisabledCaption}>
+                    尚无带 3D 地形数据的记录
+                  </span>
+                </div>
+              )}
             </div>
             <p className={styles.recordNote}>
-              数据说明：以上纪录除「最大单次爬升」外均可点击查看活动；爬升字段{' '}
+              数据说明：以上纪录均可点击查看活动；爬升纪录取自{' '}
               {formatNumber(climbCount)} / {formatNumber(totalRuns)}{' '}
-              条提供，不做估算；心率仅{' '}
+              条 3D 地形实测值（非设备原生上报）；心率仅{' '}
               {formatNumber(hrCount)} / {formatNumber(totalRuns)}{' '}
               条包含，缺失值不计为 0。
+            </p>
+          </div>
+          <div className={styles.recordCard}>
+            <div className={styles.panelHead}>
+              <span className={styles.panelTitle}>
+                Distance Windows / 官方距离实测
+              </span>
+              <span className={styles.panelHint}>
+                实际用时 · 需 GPS 轨迹与 3&apos;00&quot;–8&apos;00&quot;/km 配速带
+              </span>
+            </div>
+            <div className={styles.recordList}>
+              {personalBests.map((pb, index) => {
+                const label = pb?.label ?? PB_TARGETS[index].label;
+                return pb ? (
+                  <button
+                    key={label}
+                    type="button"
+                    className={styles.recordRowButton}
+                    onClick={() =>
+                      setSelectedPb({
+                        label: `${label} 官方距离实测`,
+                        value: fmtDuration(pb.seconds),
+                        date: pb.date,
+                        run: pb.run,
+                      })
+                    }
+                    aria-pressed={
+                      selectedPb?.label === `${label} 官方距离实测`
+                    }
+                  >
+                    <span className={styles.recordLabel}>{label}</span>
+                    <span className={styles.recordValue}>
+                      {fmtDuration(pb.seconds)}
+                    </span>
+                    <span className={styles.recordDate}>{pb.date}</span>
+                  </button>
+                ) : (
+                  <div
+                    key={label}
+                    className={styles.recordRowDisabled}
+                    aria-disabled="true"
+                    title="无落在官方距离窗内的活动"
+                  >
+                    <span className={styles.recordLabel}>{label}</span>
+                    <span className={styles.recordValue}>—</span>
+                    <span className={styles.recordDate}>暂无记录</span>
+                  </div>
+                );
+              })}
+            </div>
+            <p className={styles.recordNote}>
+              只收距离在官方距离窗（−2%～+5%）内、有 GPS
+              轨迹且整体配速处于安全带的实际用时活动；不满足则显示「—」，不以估算顶替。
             </p>
           </div>
           {records.prRows.length ? (
