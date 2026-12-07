@@ -8,6 +8,7 @@ import RunTable from '@/components/RunTable';
 import TerrainCard from '@/components/TerrainCard';
 import RunningDashboard from '@/components/RunningDashboard';
 import DayDetail from '@/components/RunningDashboard/DayDetail';
+import CareerHeatmap from '@/components/RunningDashboard/CareerHeatmap';
 import RunCalendar from '@/components/RunningDashboard/RunCalendar';
 import SectionHeader from '@/components/RunningDashboard/SectionHeader';
 import TrainingAnalysis from '@/components/RunningDashboard/TrainingAnalysis';
@@ -429,6 +430,19 @@ const Index = () => {
               onClearScope={clearScope}
             />
           </div>
+        </div>
+      </section>
+
+      <section id="heatmap" className={styles.section}>
+        <div className="card p-4 lg:p-6">
+          <CareerHeatmap
+            runs={baseRuns}
+            year={calendarYear}
+            minYear={minYear}
+            maxYear={maxYear}
+            onSelectYear={selectYear}
+            onSelectDate={selectDate}
+          />
         </div>
       </section>
 

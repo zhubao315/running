@@ -245,6 +245,193 @@
   color: var(--accent);
 }
 
+/* ---------- career heatmap ---------- */
+
+.heatScroll {
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+}
+
+.heatLayout {
+  display: flex;
+  gap: 0.5rem;
+  width: max-content;
+}
+
+.heatWeekdays {
+  display: grid;
+  grid-template-rows: repeat(7, 13px);
+  gap: 3px;
+  width: 1rem;
+  color: var(--muted);
+  font-size: 0.6rem;
+  line-height: 13px;
+  text-align: center;
+}
+
+.heatMonthRow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 13px;
+  gap: 3px;
+  height: 1.1rem;
+  color: var(--muted);
+  font-size: 0.65rem;
+}
+
+.heatGrid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 13px);
+  gap: 3px;
+  width: max-content;
+}
+
+.heatCell {
+  display: block;
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--muted) 14%, transparent);
+}
+
+button.heatCell {
+  cursor: pointer;
+}
+
+button.heatCell:hover,
+button.heatCell:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.heatVoid {
+  background: transparent;
+}
+
+.heatL1 {
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.heatL2 {
+  background: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.heatL3 {
+  background: color-mix(in srgb, var(--accent) 65%, transparent);
+}
+
+.heatL4 {
+  background: color-mix(in srgb, var(--accent) 82%, transparent);
+}
+
+.heatL5 {
+  background: var(--accent);
+}
+
+.heatYears {
+  width: max-content;
+  margin-top: 0.6rem;
+}
+
+.heatYearRow {
+  display: grid;
+  grid-template-columns: 3.4rem auto;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 3px;
+}
+
+.heatYearLabel {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-align: right;
+  cursor: pointer;
+}
+
+.heatYearLabel:hover,
+.heatYearLabel:focus-visible {
+  color: var(--accent);
+}
+
+.heatMiniGrid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 7px);
+  gap: 2px;
+  width: max-content;
+}
+
+.heatMini {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--muted) 14%, transparent);
+}
+
+.heatCaption {
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.heatLegend {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.heatLegend .heatCell {
+  width: 10px;
+  height: 10px;
+}
+
+.heatNav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.heatNavBtn {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.25rem 0.6rem;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition:
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.heatNavBtn:hover:enabled,
+.heatNavBtn:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.heatNavBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.heatNavOn {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 /* ---------- annual goals ---------- */
 
 .goals {
