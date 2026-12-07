@@ -19,6 +19,10 @@ interface IGoalsCardProps {
   year: number | null;
 }
 
+// Weekly pace-needed figures read better as whole kilometres; sub-km
+// precision there is noise, not information.
+const goalKm = (km: number): string => Math.round(km).toLocaleString('en-US');
+
 const GoalsCard = ({ runs, year }: IGoalsCardProps) => {
   const goal = year === null ? null : goalForYear(year);
   const progress = useMemo(
@@ -60,12 +64,12 @@ const GoalsCard = ({ runs, year }: IGoalsCardProps) => {
     if (progress.projectedKm !== null)
       parts.push(`按当前节奏全年预计 ${formatDistanceKm(progress.projectedKm)} km`);
     if (!baseHit)
-      parts.push(`距基础目标还差 ${formatDistanceKm(progress.remainingBaseKm)} km`);
+      parts.push(`距基础目标还差 ${goalKm(progress.remainingBaseKm)} km`);
     if (!stretchHit && progress.remainingWeeks > 0)
       parts.push(
-        `距奋斗目标还差 ${formatDistanceKm(
+        `距奋斗目标还差 ${goalKm(
           progress.remainingStretchKm
-        )} km（剩 ${progress.remainingWeeks} 周，约 ${formatDistanceKm(
+        )} km（剩 ${progress.remainingWeeks} 周，约 ${goalKm(
           progress.remainingStretchKm / progress.remainingWeeks
         )} km/周）`
       );
