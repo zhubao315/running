@@ -1,8 +1,6 @@
 import * as mapboxPolyline from '@mapbox/polyline';
 import gcoord from 'gcoord';
 import { WebMercatorViewport } from 'viewport-mercator-project';
-import { chinaGeojson, RPGeometry } from '@/static/run_countries';
-import worldGeoJson from '@surbowl/world-geo-json-zh/world.zh.json';
 import { chinaCities } from '@/static/city';
 import { MAP_LINE_COLOR, MUNICIPALITY_CITIES_ARR, NEED_FIX_MAP, RUN_TITLES, ACTIVITY_TYPES, RICH_TITLE } from './const';
 import { FeatureCollection, LineString } from 'geojson';
@@ -253,14 +251,6 @@ const geoJsonForRuns = (runs: Activity[]): FeatureCollection<LineString> => ({
   }),
 });
 
-const geoJsonForMap = (): FeatureCollection<RPGeometry> => {
-  const world = worldGeoJson as unknown as FeatureCollection<RPGeometry>;
-  return {
-    type: 'FeatureCollection',
-    features: world.features.concat(chinaGeojson.features),
-  };
-};
-
 const getActivitySport = (act: Activity): string => {
   if (act.type === 'Run') {
     if (act.subtype === 'generic') {
@@ -387,6 +377,14 @@ const filterCityRuns = (run: Activity, city: string) => {
 const filterTitleRuns = (run: Activity, title: string) =>
   titleForRun(run) === title;
 
+/**
+ * Province filtering matches on the parsed location, not a substring of the
+ * raw address: '北京市' must not match '京省'-style coincidences, and
+ * records placed only from their GPS track (location_resolved) count too.
+ */
+const filterProvinceRuns = (run: Activity, province: string) =>
+  locationForRun(run).province === province;
+
 const filterAndSortRuns = (
   activities: Activity[],
   item: string,
@@ -416,11 +414,11 @@ export {
   intComma,
   pathForRun,
   geoJsonForRuns,
-  geoJsonForMap,
   titleForRun,
   filterYearRuns,
   filterCityRuns,
   filterTitleRuns,
+  filterProvinceRuns,
   filterAndSortRuns,
   sortDateFunc,
   sortDateFuncReverse,

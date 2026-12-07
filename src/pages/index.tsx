@@ -9,6 +9,7 @@ import TerrainCard from '@/components/TerrainCard';
 import RunningDashboard from '@/components/RunningDashboard';
 import DayDetail from '@/components/RunningDashboard/DayDetail';
 import CareerHeatmap from '@/components/RunningDashboard/CareerHeatmap';
+import ProvinceMap from '@/components/RunningDashboard/ProvinceMap';
 import RunCalendar from '@/components/RunningDashboard/RunCalendar';
 import SectionHeader from '@/components/RunningDashboard/SectionHeader';
 import TrainingAnalysis from '@/components/RunningDashboard/TrainingAnalysis';
@@ -18,6 +19,7 @@ import {
   IViewState,
   filterCityRuns,
   filterTitleRuns,
+  filterProvinceRuns,
   geoJsonForRuns,
   getBoundsForGeoData,
   scrollToMap,
@@ -45,7 +47,7 @@ import { readUrlState, writeUrlState } from '@/utils/urlState';
 import styles from '@/components/RunningDashboard/style.module.css';
 
 type QuickFilter = {
-  kind: 'city' | 'title';
+  kind: 'city' | 'title' | 'province';
   value: string;
 } | null;
 
@@ -102,16 +104,24 @@ const Index = () => {
   );
 
   const filterNote = quickFilter
-    ? `${quickFilter.kind === 'city' ? '城市' : '类型'} · ${
-        quickFilter.value
-      }`
+    ? `${
+        quickFilter.kind === 'city'
+          ? '城市'
+          : quickFilter.kind === 'province'
+            ? '省份'
+            : '类型'
+      } · ${quickFilter.value}`
     : null;
 
   // City / run-type shortcuts narrow the whole dashboard, not just the table.
   const baseRuns = useMemo(() => {
     if (!quickFilter) return runs;
-    const predicate =
-      quickFilter.kind === 'city' ? filterCityRuns : filterTitleRuns;
+    const predicates = {
+      city: filterCityRuns,
+      title: filterTitleRuns,
+      province: filterProvinceRuns,
+    };
+    const predicate = predicates[quickFilter.kind];
     return runs.filter((run) => predicate(run, quickFilter.value));
   }, [runs, quickFilter]);
 
@@ -242,7 +252,7 @@ const Index = () => {
   }, []);
 
   const selectQuickFilter = useCallback(
-    (kind: 'city' | 'title', value: string) => {
+    (kind: 'city' | 'title' | 'province', value: string) => {
       setQuickFilter({ kind, value });
       setSelectedYear('all');
       setSelectedMonth(null);
@@ -363,6 +373,19 @@ const Index = () => {
           changeTitle={(title) => selectQuickFilter('title', title)}
           onViewRun={selectRun}
         />
+      </section>
+
+      <section id="provinces" className={styles.section}>
+        <div className="card p-4 lg:p-6">
+          <ProvinceMap
+            runs={baseRuns}
+            activeProvince={
+              quickFilter?.kind === 'province' ? quickFilter.value : null
+            }
+            onSelectProvince={(province) => selectQuickFilter('province', province)}
+            onClearProvince={clearScope}
+          />
+        </div>
       </section>
 
       <section id="training" className={styles.section}>

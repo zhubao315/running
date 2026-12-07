@@ -251,3 +251,17 @@ test('buildPersonalBests 距离窗口 + GPS 漂移过滤', () => {
   assert.equal(pbs[0], null);
   assert.equal(pbs[2], null);
 });
+
+test('computeProvinceStats 聚合排序并跳过无省份记录', () => {
+  const provinces = stats.computeProvinceStats([
+    { province: '浙江省', distanceKm: 10.5 },
+    { province: '', distanceKm: 8 },
+    { province: '浙江省', distanceKm: 4.44 },
+    { province: '上海市', distanceKm: 12 },
+  ]);
+  assert.deepEqual(provinces, [
+    { province: '浙江省', count: 2, distanceKm: 14.9 },
+    { province: '上海市', count: 1, distanceKm: 12 },
+  ]);
+  assert.equal(provinces[0].distanceKm, 14.9);
+});

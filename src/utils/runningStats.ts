@@ -665,3 +665,40 @@ export const computeGeo = (runs: readonly RunRecord[]): GeoSummary => {
     trackPlaced,
   };
 };
+
+/**
+ * Province-level footprint. Location parsing lives in utils.ts; this only
+ * aggregates already-resolved { province, distanceKm } tuples so the engine
+ * stays free of geocoding imports. Provinces with no distance never appear.
+ */
+export interface ProvinceStat {
+  province: string;
+  count: number;
+  distanceKm: number;
+}
+
+export const computeProvinceStats = (
+  entries: readonly { province: string; distanceKm: number }[]
+): ProvinceStat[] => {
+  const byProvince = new Map<string, ProvinceStat>();
+  for (const entry of entries) {
+    if (!entry.province) continue;
+    const current = byProvince.get(entry.province);
+    if (current) {
+      current.count += 1;
+      current.distanceKm += entry.distanceKm;
+    } else {
+      byProvince.set(entry.province, {
+        province: entry.province,
+        count: 1,
+        distanceKm: entry.distanceKm,
+      });
+    }
+  }
+  return [...byProvince.values()]
+    .map((stat) => ({
+      ...stat,
+      distanceKm: Math.round(stat.distanceKm * 10) / 10,
+    }))
+    .sort((a, b) => b.distanceKm - a.distanceKm || a.province.localeCompare(b.province));
+};

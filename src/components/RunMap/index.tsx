@@ -1,4 +1,4 @@
-import React, {useRef, useCallback, useEffect} from 'react';
+import React, {useRef, useCallback, useEffect, useMemo, useState} from 'react';
 import Map, {Layer, Source, FullscreenControl, NavigationControl, MapRef} from 'react-map-gl/maplibre';
 import useActivities from '@/hooks/useActivities';
 import useTheme from '@/hooks/useTheme';
@@ -8,11 +8,12 @@ import {
   COUNTRY_FILL_COLOR,
   USE_DASH_LINE,
 } from '@/utils/const';
-import { Coordinate, IViewState, geoJsonForMap } from '@/utils/utils';
+import { Coordinate, IViewState } from '@/utils/utils';
+import { loadWorldGeoJson } from '@/utils/mapGeo';
 import RunMarker from './RunMarker';
 import RunMapButtons from './RunMapButtons';
 import styles from './style.module.css';
-import { FeatureCollection } from 'geojson';
+import { FeatureCollection, Geometry } from 'geojson';
 import { FilterSpecification } from 'maplibre-gl';
 import { RPGeometry } from '@/static/run_countries';
 import 'maplibre-gl/dist/maplibre-gl.css';
@@ -52,17 +53,39 @@ const RunMap = ({
     ...countries,
   ] as unknown as FilterSpecification;
 
-  const initGeoDataLength = geoData.features.length;
   const isBigMap = (viewState.zoom ?? 0) <= 3;
-  if (isBigMap && IS_CHINESE) {
-    // Show boundary and line together, combine geoData(only when not combine yet)
-    if(geoData.features.length === initGeoDataLength){
-      geoData = {
-          "type": "FeatureCollection",
-          "features": geoData.features.concat(geoJsonForMap().features)
-      };
-    }
-  }
+  // The world basemap is ~300 KB of polygons nobody wants on first paint,
+  // so it arrives only when the user actually zooms out (see utils/mapGeo).
+  const [worldGeo, setWorldGeo] = useState<FeatureCollection<Geometry> | null>(
+    null
+  );
+  useEffect(() => {
+    if (!isBigMap || !IS_CHINESE || worldGeo) return;
+    let alive = true;
+    loadWorldGeoJson()
+      .then((geo) => {
+        if (alive) setWorldGeo(geo);
+      })
+      .catch(() => {
+        /* no world layer; routes keep drawing over the basemap */
+      });
+    return () => {
+      alive = false;
+    };
+  }, [isBigMap, worldGeo]);
+
+  // Boundaries and lines share one source once the world layer is in.
+  // No props mutation: the combined collection is derived per render.
+  const renderedData = useMemo<FeatureCollection<RPGeometry>>(() => {
+    if (!isBigMap || !IS_CHINESE || !worldGeo) return geoData;
+    return {
+      type: 'FeatureCollection',
+      features: [
+        ...geoData.features,
+        ...(worldGeo as unknown as FeatureCollection<RPGeometry>).features,
+      ],
+    };
+  }, [geoData, worldGeo, isBigMap]);
 
   const isSingleRun =
     geoData.features.length === 1 &&
@@ -122,7 +145,7 @@ const RunMap = ({
       }
       ref={mapRefCallback}
     >
-      <Source id="data" type="geojson" data={geoData}>
+      <Source id="data" type="geojson" data={renderedData}>
         <Layer
           id="province"
           type="fill"

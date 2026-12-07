@@ -432,6 +432,137 @@ button.heatCell:focus-visible {
   border-color: var(--accent);
 }
 
+/* ---------- province choropleth ---------- */
+
+.provinceLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(13rem, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.provinceMapWrap {
+  min-width: 0;
+}
+
+.provinceSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.province {
+  stroke: var(--border);
+  stroke-width: 0.12;
+  fill: color-mix(in srgb, var(--muted) 10%, transparent);
+  cursor: pointer;
+  transition: filter 140ms ease;
+  outline: none;
+}
+
+.province:hover,
+.province:focus-visible {
+  filter: brightness(1.35);
+  stroke: var(--accent);
+  stroke-width: 0.25;
+}
+
+.provinceL1 {
+  fill: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.provinceL2 {
+  fill: color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+.provinceL3 {
+  fill: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.provinceL4 {
+  fill: color-mix(in srgb, var(--accent) 74%, transparent);
+}
+
+.provinceL5 {
+  fill: var(--accent);
+}
+
+.provinceActive {
+  stroke: var(--accent);
+  stroke-width: 0.45;
+}
+
+.provinceList {
+  min-width: 0;
+}
+
+.provinceRow {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto auto;
+  align-items: baseline;
+  gap: 0.5rem;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  text-align: left;
+  padding: 0.45rem 0.25rem;
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+
+.provinceRow:hover,
+.provinceRow:focus-visible {
+  color: var(--accent);
+}
+
+.provinceRowActive {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.provinceRank {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.provinceKm {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.provinceCount {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.provinceNote {
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.provinceClear {
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 0.25rem 0.6rem;
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .provinceLayout {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- annual goals ---------- */
 
 .goals {
