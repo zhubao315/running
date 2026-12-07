@@ -319,6 +319,10 @@ button.heatCell:focus-visible {
   background: transparent;
 }
 
+.heatToday {
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--text-secondary) 80%, transparent);
+}
+
 /* Base tint sits before the level classes: same specificity, source order
    must let .heatL1..5 win on mini cells. */
 .heatMini {

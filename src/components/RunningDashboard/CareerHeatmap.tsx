@@ -114,6 +114,16 @@ const CareerHeatmap = ({
   const [viewYear, setViewYear] = useState(year);
   useEffect(() => setViewYear(year), [year]);
 
+  // "Today" is pinned to the data's timezone (Asia/Shanghai), matching how
+  // records bucket by start_date_local rather than the visitor's clock.
+  const today = useMemo(
+    () =>
+      new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(
+        new Date()
+      ),
+    []
+  );
+
   const dayMap = useMemo(() => buildDayMap(runs), [runs]);
   const weeks = useMemo(
     () => buildWeeks(viewYear, dayMap),
@@ -247,7 +257,9 @@ const CareerHeatmap = ({
                       <button
                         key={day.date}
                         type="button"
-                        className={`${styles.heatCell} ${levelClass(day.km)}`}
+                        className={`${styles.heatCell} ${levelClass(day.km)} ${
+                          day.date === today ? styles.heatToday : ''
+                        }`}
                         onClick={() => onSelectDate(day.date)}
                         title={`${day.date} ${
                           day.km
