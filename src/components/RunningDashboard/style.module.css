@@ -279,6 +279,14 @@
   font-size: 0.65rem;
 }
 
+.heatMonthRow span {
+  white-space: nowrap;
+}
+
+.heatLayout {
+  margin: 0 auto;
+}
+
 .heatGrid {
   display: grid;
   grid-auto-flow: column;
@@ -311,6 +319,16 @@ button.heatCell:focus-visible {
   background: transparent;
 }
 
+/* Base tint sits before the level classes: same specificity, source order
+   must let .heatL1..5 win on mini cells. */
+.heatMini {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--muted) 14%, transparent);
+}
+
 .heatL1 {
   background: color-mix(in srgb, var(--accent) 25%, transparent);
 }
@@ -333,7 +351,7 @@ button.heatCell:focus-visible {
 
 .heatYears {
   width: max-content;
-  margin-top: 0.6rem;
+  margin: 0.6rem auto 0;
 }
 
 .heatYearRow {
@@ -366,14 +384,6 @@ button.heatCell:focus-visible {
   grid-template-rows: repeat(7, 7px);
   gap: 2px;
   width: max-content;
-}
-
-.heatMini {
-  display: block;
-  width: 7px;
-  height: 7px;
-  border-radius: 1px;
-  background: color-mix(in srgb, var(--muted) 14%, transparent);
 }
 
 .heatCaption {

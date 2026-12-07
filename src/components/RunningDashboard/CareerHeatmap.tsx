@@ -79,7 +79,9 @@ const buildWeeks = (
 
 /** Month label per week column, first month seen, never two neighbours. */
 const buildMonthLabels = (weeks: HeatDay[][]): string[] => {
-  const labels: string[] = [];
+  // Dense on purpose: CSS grid auto-places children, so holes would pack
+  // every label into the first columns instead of their week.
+  const labels: string[] = weeks.map(() => '');
   let lastMonth = -1;
   let lastLabelAt = -9;
   weeks.forEach((week, index) => {
@@ -247,6 +249,11 @@ const CareerHeatmap = ({
                         type="button"
                         className={`${styles.heatCell} ${levelClass(day.km)}`}
                         onClick={() => onSelectDate(day.date)}
+                        title={`${day.date} ${
+                          day.km
+                            ? `${formatDistanceKm(day.km)} km，${day.count} 次`
+                            : '无记录'
+                        }`}
                         aria-label={`${day.date} ${
                           day.km
                             ? `${formatDistanceKm(day.km)} km，${day.count} 次`

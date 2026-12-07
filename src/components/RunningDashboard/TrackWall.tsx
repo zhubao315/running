@@ -55,7 +55,7 @@ const TrackWall = ({ runs, onSelectRun }: ITrackWallProps) => {
     return [...set].sort((a, b) => b - a);
   }, [runs]);
   const [year, setYear] = useState<number | null>(years[0] ?? null);
-  const [, setTick] = useState(0);
+  const [tick, setTick] = useState(0);
 
   useEffect(() => subscribeTracks(() => setTick((t) => t + 1)), []);
 
@@ -71,7 +71,8 @@ const TrackWall = ({ runs, onSelectRun }: ITrackWallProps) => {
     ensureTracks(wallRuns);
   }, [wallRuns]);
 
-  const progress = useMemo(() => trackProgress(wallRuns), [wallRuns]);
+  // tick is the subscribeTracks counter: both memos re-run as geometry lands
+  const progress = useMemo(() => trackProgress(wallRuns), [wallRuns, tick]);
 
   const cards = useMemo(
     () =>
@@ -79,8 +80,7 @@ const TrackWall = ({ runs, onSelectRun }: ITrackWallProps) => {
         run,
         path: cardPath(pathForRun(run)),
       })),
-    // progress.present changes each time a geometry bucket lands
-    [wallRuns, progress.present]
+    [wallRuns, tick]
   );
 
   return (

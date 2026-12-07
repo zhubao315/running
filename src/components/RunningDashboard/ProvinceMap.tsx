@@ -48,14 +48,15 @@ const featurePath = (feature: ProvinceFeature): string => {
   return '';
 };
 
-const levelFor = (km: number, maxKm: number): number => {
-  if (km <= 0 || maxKm <= 0) return 0;
-  const ratio = km / maxKm;
-  if (ratio >= 0.6) return 5;
-  if (ratio >= 0.35) return 4;
-  if (ratio >= 0.15) return 3;
-  if (ratio >= 0.05) return 2;
-  return 1;
+const levelFor = (km: number): number => {
+  // Absolute bands, not a ratio of the max: with one dominant province a
+  // linear scale paints the whole map in the base colour.
+  if (km >= 1000) return 5;
+  if (km >= 200) return 4;
+  if (km >= 50) return 3;
+  if (km >= 10) return 2;
+  if (km > 0) return 1;
+  return 0;
 };
 
 const ProvinceMap = ({
@@ -99,7 +100,6 @@ const ProvinceMap = ({
     stats.forEach((stat) => map.set(stat.province, stat.distanceKm));
     return map;
   }, [stats]);
-  const maxKm = stats.length ? stats[0].distanceKm : 0;
 
   const viewBox = useMemo(() => {
     if (!features?.length) return '0 0 100 100';
@@ -163,7 +163,7 @@ const ProvinceMap = ({
                 const name = feature.properties?.name;
                 if (!name) return null;
                 const km = kmByProvince.get(name) ?? 0;
-                const level = levelFor(km, maxKm);
+                const level = levelFor(km);
                 const isActive = activeProvince === name;
                 const toggle = () =>
                   isActive ? onClearProvince() : onSelectProvince(name);
@@ -231,7 +231,8 @@ const ProvinceMap = ({
               <p className={styles.provinceNote}>当前筛选下没有可定位的记录。</p>
             )}
             <p className={styles.provinceNote}>
-              点击省份或榜单可筛选全站数据；仅统计能解析到省份的记录，海外与
+              点击省份或榜单可筛选全站数据；着色档位（累计跑量）：≥0.5 / 10 /
+              50 / 200 / 1,000 km 逐级加深。仅统计能解析到省份的记录，海外与
               无法定位的记录不参与着色。
             </p>
           </div>
