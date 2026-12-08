@@ -21,10 +21,14 @@ interface IProvinceMapProps {
 
 type ProvinceFeature = Feature<RPGeometry, { name?: string }>;
 
-/** Web Mercator keeps China's shape recognisable at choropleth scale. */
+/**
+ * Web Mercator keeps China's shape recognisable at choropleth scale.
+ * The y sign is negated on purpose: SVG's y grows downwards while Mercator
+ * y grows north, so without the flip the map renders upside down.
+ */
 const mercator = (lon: number, lat: number): [number, number] => [
   lon,
-  (Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) * 180) / Math.PI,
+  (-Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) * 180) / Math.PI,
 ];
 
 const ringPath = (ring: number[][]): string =>
