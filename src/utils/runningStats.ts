@@ -259,6 +259,39 @@ export const computeTotals = (runs: readonly RunRecord[]): Totals => {
 export const availableYears = (runs: readonly RunRecord[]): number[] =>
   [...new Set(runs.map((run) => run.year))].sort((a, b) => a - b);
 
+/**
+ * Runs whose climb was recovered from the baked 3D terrain. One predicate,
+ * shared by the disclosure copy and the build-time summary, so the number on
+ * the page and the number in career-summary.json can never drift apart.
+ */
+export const countWithTerrain = (runs: readonly RunRecord[]): number =>
+  runs.filter((run) => run.climb_terrain != null).length;
+
+/**
+ * Suspected never-switched-off watches: over 4 h and slower than 6 km/h.
+ * Kept in the totals (we never delete records) but counted honestly.
+ */
+export const countIdleWatchRuns = (runs: readonly RunRecord[]): number =>
+  runs.filter(
+    (run) => run.seconds > 4 * 3600 && (run.average_speed ?? 0) * 3.6 < 6
+  ).length;
+
+/** `YYYY-MM` totals in ascending order — the monthly reconciliation view. */
+export const buildMonthSeries = (
+  runs: readonly RunRecord[]
+): Array<{ month: string } & Totals> => {
+  const byMonth = new Map<string, RunRecord[]>();
+  for (const run of runs) {
+    const month = run.date.slice(0, 7);
+    const bucket = byMonth.get(month);
+    if (bucket) bucket.push(run);
+    else byMonth.set(month, [run]);
+  }
+  return [...byMonth.entries()]
+    .sort((a, b) => (a[0] < b[0] ? -1 : 1))
+    .map(([month, monthRuns]) => ({ month, ...computeTotals(monthRuns) }));
+};
+
 export const buildYearSeries = (runs: readonly RunRecord[]): YearPoint[] => {
   const years = availableYears(runs);
   if (!years.length) return [];

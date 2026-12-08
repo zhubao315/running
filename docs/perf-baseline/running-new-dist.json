@@ -1,0 +1,627 @@
+{
+  "site": "running-new-dist",
+  "url": "http://localhost:4324/running/",
+  "theme": "dark",
+  "captured_at": "2026-12-08T07:17:59.058Z",
+  "tool": "playwright-chromium (Node, playwright-core)",
+  "results": [
+    {
+      "viewport": "360",
+      "theme": "dark",
+      "net": "fast",
+      "title": "ACTIVE / 跑步｜zhubao315 的跑步生涯",
+      "lcp_ms": 112,
+      "cls": 0.0419,
+      "cls_first_screen": 0.0002,
+      "inp_ms": 312,
+      "dom_content_loaded_ms": 32.6,
+      "load_ms": 32.8,
+      "first_screen_request_count": 19,
+      "first_screen_script_bytes": 1659584,
+      "first_screen_json_bytes": 812938,
+      "first_screen_scene_bytes": 0,
+      "first_screen_scene_requests": 0,
+      "json_requests": 3,
+      "total_bytes_after_interactions": 4276403,
+      "first_screen_top_resources": [
+        {
+          "name": "maplibre-gl-28323528.js",
+          "size": 802758
+        },
+        {
+          "name": "tracks-2026.json",
+          "size": 695764
+        },
+        {
+          "name": "vendors-f449318d.js",
+          "size": 642139
+        },
+        {
+          "name": "index-bfb69bac.js",
+          "size": 175631
+        },
+        {
+          "name": "index-ebed67b7.css",
+          "size": 80026
+        },
+        {
+          "name": "hero-running.webp",
+          "size": 77158
+        },
+        {
+          "name": "index-2b60a76a.css",
+          "size": 68835
+        },
+        {
+          "name": "2025.json",
+          "size": 61871
+        }
+      ],
+      "shard_requests": 2,
+      "shard_bytes": 117174,
+      "shard_first_end_ms": 86,
+      "shards": [
+        {
+          "name": "2026.json",
+          "start_ms": 85,
+          "end_ms": 85,
+          "size": 55303
+        },
+        {
+          "name": "2025.json",
+          "start_ms": 85,
+          "end_ms": 86,
+          "size": 61871
+        }
+      ],
+      "map_interactive_after_scroll_ms": 162,
+      "scene_first_request_after_select_ms": 173,
+      "page_errors": []
+    },
+    {
+      "viewport": "390",
+      "theme": "dark",
+      "net": "fast",
+      "title": "ACTIVE / 跑步｜zhubao315 的跑步生涯",
+      "lcp_ms": 116,
+      "cls": 0.0001,
+      "cls_first_screen": 0.0001,
+      "inp_ms": 304,
+      "dom_content_loaded_ms": 36.5,
+      "load_ms": 37.3,
+      "first_screen_request_count": 22,
+      "first_screen_script_bytes": 1659584,
+      "first_screen_json_bytes": 812938,
+      "first_screen_scene_bytes": 0,
+      "first_screen_scene_requests": 0,
+      "json_requests": 4,
+      "total_bytes_after_interactions": 4199245,
+      "first_screen_top_resources": [
+        {
+          "name": "maplibre-gl-28323528.js",
+          "size": 802758
+        },
+        {
+          "name": "tracks-2026.json",
+          "size": 695764
+        },
+        {
+          "name": "vendors-f449318d.js",
+          "size": 642139
+        },
+        {
+          "name": "index-bfb69bac.js",
+          "size": 175631
+        },
+        {
+          "name": "index-ebed67b7.css",
+          "size": 80026
+        },
+        {
+          "name": "index-2b60a76a.css",
+          "size": 68835
+        },
+        {
+          "name": "2025.json",
+          "size": 61871
+        },
+        {
+          "name": "2026.json",
+          "size": 55303
+        }
+      ],
+      "shard_requests": 2,
+      "shard_bytes": 117174,
+      "shard_first_end_ms": 60,
+      "shards": [
+        {
+          "name": "2026.json",
+          "start_ms": 59,
+          "end_ms": 60,
+          "size": 55303
+        },
+        {
+          "name": "2025.json",
+          "start_ms": 59,
+          "end_ms": 60,
+          "size": 61871
+        }
+      ],
+      "map_interactive_after_scroll_ms": 4,
+      "scene_first_request_after_select_ms": 963,
+      "page_errors": []
+    },
+    {
+      "viewport": "430",
+      "theme": "dark",
+      "net": "fast",
+      "title": "ACTIVE / 跑步｜zhubao315 的跑步生涯",
+      "lcp_ms": 108,
+      "cls": 0.0001,
+      "cls_first_screen": 0.0001,
+      "inp_ms": 288,
+      "dom_content_loaded_ms": 32.3,
+      "load_ms": 33.2,
+      "first_screen_request_count": 20,
+      "first_screen_script_bytes": 1659584,
+      "first_screen_json_bytes": 812938,
+      "first_screen_scene_bytes": 0,
+      "first_screen_scene_requests": 0,
+      "json_requests": 4,
+      "total_bytes_after_interactions": 4199245,
+      "first_screen_top_resources": [
+        {
+          "name": "maplibre-gl-28323528.js",
+          "size": 802758
+        },
+        {
+          "name": "tracks-2026.json",
+          "size": 695764
+        },
+        {
+          "name": "vendors-f449318d.js",
+          "size": 642139
+        },
+        {
+          "name": "index-bfb69bac.js",
+          "size": 175631
+        },
+        {
+          "name": "index-ebed67b7.css",
+          "size": 80026
+        },
+        {
+          "name": "index-2b60a76a.css",
+          "size": 68835
+        },
+        {
+          "name": "2025.json",
+          "size": 61871
+        },
+        {
+          "name": "2026.json",
+          "size": 55303
+        }
+      ],
+      "shard_requests": 2,
+      "shard_bytes": 117174,
+      "shard_first_end_ms": 68,
+      "shards": [
+        {
+          "name": "2026.json",
+          "start_ms": 66,
+          "end_ms": 68,
+          "size": 55303
+        },
+        {
+          "name": "2025.json",
+          "start_ms": 66,
+          "end_ms": 67,
+          "size": 61871
+        }
+      ],
+      "map_interactive_after_scroll_ms": 4,
+      "scene_first_request_after_select_ms": 418,
+      "page_errors": []
+    },
+    {
+      "viewport": "768",
+      "theme": "dark",
+      "net": "fast",
+      "title": "ACTIVE / 跑步｜zhubao315 的跑步生涯",
+      "lcp_ms": 120,
+      "cls": 0.0217,
+      "cls_first_screen": 0.0217,
+      "inp_ms": 296,
+      "dom_content_loaded_ms": 42.6,
+      "load_ms": 43.7,
+      "first_screen_request_count": 34,
+      "first_screen_script_bytes": 1713930,
+      "first_screen_json_bytes": 1526086,
+      "first_screen_scene_bytes": 0,
+      "first_screen_scene_requests": 0,
+      "json_requests": 14,
+      "total_bytes_after_interactions": 4276403,
+      "first_screen_top_resources": [
+        {
+          "name": "maplibre-gl-28323528.js",
+          "size": 802758
+        },
+        {
+          "name": "tracks-2026.json",
+          "size": 695764
+        },
+        {
+          "name": "vendors-f449318d.js",
+          "size": 642139
+        },
+        {
+          "name": "index-bfb69bac.js",
+          "size": 175631
+        },
+        {
+          "name": "2017.json",
+          "size": 100456
+        },
+        {
+          "name": "2018.json",
+          "size": 99012
+        },
+        {
+          "name": "2016.json",
+          "size": 86378
+        },
+        {
+          "name": "2019.json",
+          "size": 81365
+        }
+      ],
+      "shard_requests": 12,
+      "shard_bytes": 830322,
+      "shard_first_end_ms": 126,
+      "shards": [
+        {
+          "name": "2026.json",
+          "start_ms": 76,
+          "end_ms": 78,
+          "size": 55303
+        },
+        {
+          "name": "2025.json",
+          "start_ms": 76,
+          "end_ms": 78,
+          "size": 61871
+        },
+        {
+          "name": "2024.json",
+          "start_ms": 121,
+          "end_ms": 123,
+          "size": 61045
+        },
+        {
+          "name": "2023.json",
+          "start_ms": 121,
+          "end_ms": 123,
+          "size": 57422
+        },
+        {
+          "name": "2022.json",
+          "start_ms": 121,
+          "end_ms": 123,
+          "size": 63258
+        },
+        {
+          "name": "2021.json",
+          "start_ms": 121,
+          "end_ms": 123,
+          "size": 65930
+        },
+        {
+          "name": "2020.json",
+          "start_ms": 121,
+          "end_ms": 124,
+          "size": 76085
+        },
+        {
+          "name": "2019.json",
+          "start_ms": 122,
+          "end_ms": 124,
+          "size": 81365
+        },
+        {
+          "name": "2018.json",
+          "start_ms": 122,
+          "end_ms": 125,
+          "size": 99012
+        },
+        {
+          "name": "2017.json",
+          "start_ms": 122,
+          "end_ms": 125,
+          "size": 100456
+        },
+        {
+          "name": "2016.json",
+          "start_ms": 122,
+          "end_ms": 125,
+          "size": 86378
+        },
+        {
+          "name": "2015.json",
+          "start_ms": 122,
+          "end_ms": 126,
+          "size": 22197
+        }
+      ],
+      "map_interactive_after_scroll_ms": 5,
+      "scene_first_request_after_select_ms": 115,
+      "page_errors": []
+    },
+    {
+      "viewport": "1024",
+      "theme": "dark",
+      "net": "fast",
+      "title": "ACTIVE / 跑步｜zhubao315 的跑步生涯",
+      "lcp_ms": 132,
+      "cls": 0.0006,
+      "cls_first_screen": 0.0006,
+      "inp_ms": 320,
+      "dom_content_loaded_ms": 41.1,
+      "load_ms": 42,
+      "first_screen_request_count": 34,
+      "first_screen_script_bytes": 1713930,
+      "first_screen_json_bytes": 1526086,
+      "first_screen_scene_bytes": 0,
+      "first_screen_scene_requests": 0,
+      "json_requests": 14,
+      "total_bytes_after_interactions": 4276403,
+      "first_screen_top_resources": [
+        {
+          "name": "maplibre-gl-28323528.js",
+          "size": 802758
+        },
+        {
+          "name": "tracks-2026.json",
+          "size": 695764
+        },
+        {
+          "name": "vendors-f449318d.js",
+          "size": 642139
+        },
+        {
+          "name": "index-bfb69bac.js",
+          "size": 175631
+        },
+        {
+          "name": "2017.json",
+          "size": 100456
+        },
+        {
+          "name": "2018.json",
+          "size": 99012
+        },
+        {
+          "name": "2016.json",
+          "size": 86378
+        },
+        {
+          "name": "2019.json",
+          "size": 81365
+        }
+      ],
+      "shard_requests": 12,
+      "shard_bytes": 830322,
+      "shard_first_end_ms": 125,
+      "shards": [
+        {
+          "name": "2026.json",
+          "start_ms": 70,
+          "end_ms": 72,
+          "size": 55303
+        },
+        {
+          "name": "2025.json",
+          "start_ms": 70,
+          "end_ms": 72,
+          "size": 61871
+        },
+        {
+          "name": "2024.json",
+          "start_ms": 120,
+          "end_ms": 121,
+          "size": 61045
+        },
+        {
+          "name": "2023.json",
+          "start_ms": 120,
+          "end_ms": 122,
+          "size": 57422
+        },
+        {
+          "name": "2022.json",
+          "start_ms": 120,
+          "end_ms": 123,
+          "size": 63258
+        },
+        {
+          "name": "2021.json",
+          "start_ms": 121,
+          "end_ms": 123,
+          "size": 65930
+        },
+        {
+          "name": "2020.json",
+          "start_ms": 121,
+          "end_ms": 123,
+          "size": 76085
+        },
+        {
+          "name": "2019.json",
+          "start_ms": 121,
+          "end_ms": 124,
+          "size": 81365
+        },
+        {
+          "name": "2018.json",
+          "start_ms": 121,
+          "end_ms": 124,
+          "size": 99012
+        },
+        {
+          "name": "2017.json",
+          "start_ms": 121,
+          "end_ms": 124,
+          "size": 100456
+        },
+        {
+          "name": "2016.json",
+          "start_ms": 121,
+          "end_ms": 125,
+          "size": 86378
+        },
+        {
+          "name": "2015.json",
+          "start_ms": 121,
+          "end_ms": 125,
+          "size": 22197
+        }
+      ],
+      "map_interactive_after_scroll_ms": 21,
+      "scene_first_request_after_select_ms": 104,
+      "page_errors": []
+    },
+    {
+      "viewport": "1440",
+      "theme": "dark",
+      "net": "fast",
+      "title": "ACTIVE / 跑步｜zhubao315 的跑步生涯",
+      "lcp_ms": 136,
+      "cls": 0.0036,
+      "cls_first_screen": 0.0036,
+      "inp_ms": 352,
+      "dom_content_loaded_ms": 41,
+      "load_ms": 42.1,
+      "first_screen_request_count": 34,
+      "first_screen_script_bytes": 1713930,
+      "first_screen_json_bytes": 1526086,
+      "first_screen_scene_bytes": 0,
+      "first_screen_scene_requests": 0,
+      "json_requests": 14,
+      "total_bytes_after_interactions": 4276403,
+      "first_screen_top_resources": [
+        {
+          "name": "maplibre-gl-28323528.js",
+          "size": 802758
+        },
+        {
+          "name": "tracks-2026.json",
+          "size": 695764
+        },
+        {
+          "name": "vendors-f449318d.js",
+          "size": 642139
+        },
+        {
+          "name": "index-bfb69bac.js",
+          "size": 175631
+        },
+        {
+          "name": "2017.json",
+          "size": 100456
+        },
+        {
+          "name": "2018.json",
+          "size": 99012
+        },
+        {
+          "name": "2016.json",
+          "size": 86378
+        },
+        {
+          "name": "2019.json",
+          "size": 81365
+        }
+      ],
+      "shard_requests": 12,
+      "shard_bytes": 830322,
+      "shard_first_end_ms": 112,
+      "shards": [
+        {
+          "name": "2026.json",
+          "start_ms": 70,
+          "end_ms": 71,
+          "size": 55303
+        },
+        {
+          "name": "2025.json",
+          "start_ms": 70,
+          "end_ms": 71,
+          "size": 61871
+        },
+        {
+          "name": "2024.json",
+          "start_ms": 106,
+          "end_ms": 108,
+          "size": 61045
+        },
+        {
+          "name": "2023.json",
+          "start_ms": 106,
+          "end_ms": 109,
+          "size": 57422
+        },
+        {
+          "name": "2022.json",
+          "start_ms": 106,
+          "end_ms": 109,
+          "size": 63258
+        },
+        {
+          "name": "2021.json",
+          "start_ms": 106,
+          "end_ms": 110,
+          "size": 65930
+        },
+        {
+          "name": "2020.json",
+          "start_ms": 106,
+          "end_ms": 110,
+          "size": 76085
+        },
+        {
+          "name": "2019.json",
+          "start_ms": 106,
+          "end_ms": 110,
+          "size": 81365
+        },
+        {
+          "name": "2018.json",
+          "start_ms": 107,
+          "end_ms": 111,
+          "size": 99012
+        },
+        {
+          "name": "2017.json",
+          "start_ms": 107,
+          "end_ms": 111,
+          "size": 100456
+        },
+        {
+          "name": "2016.json",
+          "start_ms": 107,
+          "end_ms": 111,
+          "size": 86378
+        },
+        {
+          "name": "2015.json",
+          "start_ms": 107,
+          "end_ms": 112,
+          "size": 22197
+        }
+      ],
+      "map_interactive_after_scroll_ms": 49,
+      "scene_first_request_after_select_ms": 300,
+      "page_errors": []
+    }
+  ]
+}

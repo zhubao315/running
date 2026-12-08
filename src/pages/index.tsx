@@ -15,6 +15,7 @@ import ExportableCard from '@/components/RunningDashboard/ExportableCard';
 import RunCalendar from '@/components/RunningDashboard/RunCalendar';
 import SectionHeader from '@/components/RunningDashboard/SectionHeader';
 import TrainingAnalysis from '@/components/RunningDashboard/TrainingAnalysis';
+import DeferredYears from '@/components/Deferred';
 import useActivities from '@/hooks/useActivities';
 import { sceneHashOf } from '@/vert/scenes';
 import {
@@ -31,7 +32,6 @@ import {
   buildCalendar,
   buildDataset,
   buildYearSeries,
-  availableYears,
   computeTotals,
   filterRunsByScope,
   formatDistanceKm,
@@ -54,29 +54,47 @@ type QuickFilter = {
 } | null;
 
 const Index = () => {
-  const { activities } = useActivities();
+  const {
+    activities,
+    allReady,
+    readyYears,
+    failedYears,
+    retryYears,
+    ensureYears,
+    careerTotals,
+    careerUi,
+    yearPoints,
+    loadedCount,
+    totalRecords,
+    version,
+  } = useActivities();
   const { runs } = useMemo(() => buildDataset(activities), [activities]);
 
   // A link may address a day, a year or one activity: read it before the
   // first paint so the page opens on what the link talks about.
   const urlState = useMemo(() => readUrlState(), []);
   const deepLinkDate = useMemo(() => {
-    if (!urlState.date) return null;
-    // ignore a date the data does not cover — an empty view helps nobody
-    const dates = runs.map((run) => run.date);
-    if (!dates.length) return null;
-    const first = dates[0];
-    const last = dates[dates.length - 1];
-    return urlState.date >= first && urlState.date <= last ? urlState.date : null;
-  }, [runs, urlState.date]);
+    if (!urlState.date || !careerTotals) return null;
+    // validate against the career span (complete from the summary), not
+    // against the shards that happen to be loaded yet
+    const { firstDate, lastDate } = careerTotals;
+    if (!firstDate || !lastDate) return null;
+    return urlState.date >= firstDate && urlState.date <= lastDate
+      ? urlState.date
+      : null;
+  }, [urlState.date, careerTotals]);
 
-  // Open on the newest year with real records instead of all history; the
-  // dataset is imported statically, so this resolves on the very first render.
+  const latestYearFromSummary = yearPoints.length
+    ? yearPoints[yearPoints.length - 1].year
+    : null;
+
+  // Open on the newest year with real records instead of all history. The
+  // year list comes from the build-time summary, so the year is right on the
+  // very first render even while that year's records are still downloading.
   const [selectedYear, setSelectedYear] = useState(() => {
     if (deepLinkDate) return deepLinkDate.slice(0, 4);
     if (urlState.year) return urlState.year;
-    const years = availableYears(runs);
-    return years.length ? String(years[years.length - 1]) : 'all';
+    return latestYearFromSummary !== null ? String(latestYearFromSummary) : 'all';
   });
   const [selectedMonth, setSelectedMonth] = useState<number | null>(() =>
     deepLinkDate ? Number(deepLinkDate.slice(5, 7)) : null
@@ -86,12 +104,7 @@ const Index = () => {
   );
   const [selectedMetric, setSelectedMetric] =
     useState<MetricKey>('distance');
-  const [selectedRunId, setSelectedRunId] = useState<number | null>(() => {
-    if (urlState.runId === null) return null;
-    return runs.some((run) => run.run_id === urlState.runId)
-      ? urlState.runId
-      : null;
-  });
+  const [selectedRunId, setSelectedRunId] = useState<number | null>(null);
   const [quickFilter, setQuickFilter] = useState<QuickFilter>(null);
   const scrollOnSelect = useRef(false);
   const deepLinkRunId = urlState.runId;
@@ -104,6 +117,30 @@ const Index = () => {
     }),
     [selectedYear, selectedMonth, selectedDate]
   );
+
+  // Which shards the scoped views need. Years arrive via `ensureYears` from
+  // the navigation callbacks; while one is missing the scoped cards show a
+  // shimmer instead of computing half the answer.
+  const scopeNeed: 'all' | readonly string[] =
+    quickFilter || scope.year === 'all' ? 'all' : [scope.year];
+  const scopeReady =
+    scopeNeed === 'all' ? allReady : scopeNeed.every((year) => readyYears.includes(year));
+
+  // A deep link to one activity: the year is not known until the record is
+  // found, so keep the URL untouched (never overwrite `?run_id=` with the
+  // default year) and restore the selection as soon as it loads. Deep links
+  // into unknown years escalate to loading every shard — the visitor asked
+  // for this exact record.
+  const urlHydrated = useRef(deepLinkRunId === null);
+  useEffect(() => {
+    if (deepLinkRunId === null || selectedRunId !== null) return;
+    const hit = runs.find((run) => run.run_id === deepLinkRunId);
+    if (hit) {
+      setSelectedRunId(hit.run_id);
+      return;
+    }
+    if (!allReady) ensureYears('all');
+  }, [deepLinkRunId, selectedRunId, runs, allReady, ensureYears]);
 
   const filterNote = quickFilter
     ? `${
@@ -206,28 +243,45 @@ const Index = () => {
   }, [fullGeoData, selectedRun]);
 
   const clearScope = useCallback(() => {
+    ensureYears('all');
     setSelectedYear('all');
     setSelectedMonth(null);
     setSelectedDate(null);
     setSelectedRunId(null);
     setQuickFilter(null);
-  }, []);
+  }, [ensureYears]);
 
-  const selectYear = useCallback((year: string) => {
-    setSelectedYear(year);
-    setSelectedMonth(null);
-    setSelectedDate(null);
-    setSelectedRunId(null);
-    setQuickFilter(null);
-  }, []);
+  const selectYear = useCallback(
+    (year: string) => {
+      if (year === 'all') {
+        ensureYears('all');
+      } else {
+        // The goals card also compares against the previous year.
+        const previous = String(Number(year) - 1);
+        ensureYears(
+          /^\d{4}$/.test(previous) ? [year, previous] : [year]
+        );
+      }
+      setSelectedYear(year);
+      setSelectedMonth(null);
+      setSelectedDate(null);
+      setSelectedRunId(null);
+      setQuickFilter(null);
+    },
+    [ensureYears]
+  );
 
-  const selectMonth = useCallback((year: number, month: number) => {
-    setSelectedYear(String(year));
-    setSelectedMonth(month);
-    setSelectedDate(null);
-    setSelectedRunId(null);
-    setQuickFilter(null);
-  }, []);
+  const selectMonth = useCallback(
+    (year: number, month: number) => {
+      ensureYears([String(year)]);
+      setSelectedYear(String(year));
+      setSelectedMonth(month);
+      setSelectedDate(null);
+      setSelectedRunId(null);
+      setQuickFilter(null);
+    },
+    [ensureYears]
+  );
 
   const selectDate = useCallback(
     (date: string) => {
@@ -236,13 +290,14 @@ const Index = () => {
         setSelectedRunId(null);
         return;
       }
+      ensureYears([date.slice(0, 4)]);
       setSelectedYear(date.slice(0, 4));
       setSelectedMonth(Number(date.slice(5, 7)));
       setSelectedDate(date);
       setSelectedRunId(null);
       setQuickFilter(null);
     },
-    [selectedDate]
+    [selectedDate, ensureYears]
   );
 
   const selectRun = useCallback((runId: number | null) => {
@@ -255,6 +310,7 @@ const Index = () => {
 
   const selectQuickFilter = useCallback(
     (kind: 'city' | 'title' | 'province', value: string) => {
+      ensureYears('all');
       setQuickFilter({ kind, value });
       setSelectedYear('all');
       setSelectedMonth(null);
@@ -262,20 +318,27 @@ const Index = () => {
       setSelectedRunId(null);
       scrollToMap();
     },
-    []
+    [ensureYears]
   );
 
   const terrainRef = useRef<HTMLDivElement>(null);
 
   // Keep the address bar in step with the view, so a copied link shows the
-  // same day / year / activity.
+  // same day / year / activity. While a deep-linked activity is still being
+  // located the query string is left alone, so refresh keeps working.
   useEffect(() => {
+    if (!urlHydrated.current) return;
     writeUrlState({
       date: selectedDate,
       year: selectedDate ? null : selectedYear === 'all' ? null : selectedYear,
       runId: selectedRunId,
     });
   }, [selectedDate, selectedYear, selectedRunId]);
+  useEffect(() => {
+    if (urlHydrated.current) return;
+    if (deepLinkRunId !== null && selectedRunId === null) return;
+    urlHydrated.current = true;
+  }, [deepLinkRunId, selectedRunId]);
 
   // A deep link opens the day it talks about: bring the calendar into view.
   useEffect(() => {
@@ -329,10 +392,16 @@ const Index = () => {
     )} km${trackNote}`;
   }, [selectedRun, filterNote, scope, scopeRuns, scopeTotals.distanceKm, tracks]);
 
-  const yearSeries = useMemo(() => buildYearSeries(baseRuns), [baseRuns]);
-  const latestYear = yearSeries.length
-    ? yearSeries[yearSeries.length - 1].year
-    : new Date().getFullYear();
+  // Unfiltered, the year series is the engine's build-time yearly summary —
+  // identical to buildYearSeries (proven by the shard reconciliation gate),
+  // available before any detail shard arrives. A quick filter narrows to a
+  // subset the summary cannot express, so compute from the loaded records
+  // (quick filters only become reachable once everything is loaded).
+  const yearSeries = useMemo(
+    () => (quickFilter ? buildYearSeries(baseRuns) : yearPoints),
+    [quickFilter, baseRuns, yearPoints]
+  );
+  const latestYear = latestYearFromSummary ?? new Date().getFullYear();
   const calendarYear = selectedDate
     ? Number(selectedDate.slice(0, 4))
     : selectedMonth
@@ -340,10 +409,6 @@ const Index = () => {
       : selectedYear !== 'all'
         ? Number(selectedYear)
         : latestYear;
-  const calendar = useMemo(
-    () => buildCalendar(baseRuns, calendarYear),
-    [baseRuns, calendarYear]
-  );
   const dayRuns = useMemo(
     () =>
       selectedDate
@@ -354,11 +419,29 @@ const Index = () => {
   const minYear = yearSeries.length ? yearSeries[0].year : calendarYear;
   const maxYear = latestYear;
 
+  const failedCount = Object.keys(failedYears).length;
+
   return (
     <Layout>
+      {failedCount > 0 ? (
+        <div className="card" role="alert" style={{ margin: '12px 0', padding: '10px 14px' }}>
+          <span style={{ fontSize: 13 }}>
+            部分年份明细加载失败（{failedCount} 个）：
+            {Object.values(failedYears).slice(0, 2).join('；')}
+            {failedCount > 2 ? ' 等' : ''}
+          </span>
+          <button
+            type="button"
+            onClick={() => retryYears('all')}
+            style={{ marginLeft: 10, fontSize: 12, cursor: 'pointer' }}
+          >
+            重试全部
+          </button>
+        </div>
+      ) : null}
+
       <RunningDashboard
         runs={runs}
-        baseRuns={baseRuns}
         scopeRuns={scopeRuns}
         scope={scope}
         filterNote={filterNote}
@@ -367,35 +450,50 @@ const Index = () => {
         onSelectMonth={selectMonth}
         onSelectMetric={setSelectedMetric}
         onClearScope={clearScope}
+        loading={!scopeReady}
+        yearSeries={yearSeries}
+        career={{
+          totals: careerTotals,
+          ui: careerUi,
+          loaded: loadedCount,
+          total: totalRecords,
+          version,
+        }}
       />
 
       <section id="journey" className={styles.section}>
-        <JourneyStats
-          changeCity={(city) => selectQuickFilter('city', city)}
-          changeTitle={(title) => selectQuickFilter('title', title)}
-          onViewRun={selectRun}
-        />
+        <DeferredYears need="all" minHeight={420} label="行程足迹">
+          <JourneyStats
+            changeCity={(city) => selectQuickFilter('city', city)}
+            changeTitle={(title) => selectQuickFilter('title', title)}
+            onViewRun={selectRun}
+          />
+        </DeferredYears>
       </section>
 
       <section id="provinces" className={styles.section}>
-        <ExportableCard filename="provinces">
-          <ProvinceMap
-            runs={baseRuns}
-            activeProvince={
-              quickFilter?.kind === 'province' ? quickFilter.value : null
-            }
-            onSelectProvince={(province) =>
-              selectQuickFilter('province', province)
-            }
-            onClearProvince={clearScope}
-          />
-        </ExportableCard>
+        <DeferredYears need="all" minHeight={520} label="省级足迹">
+          <ExportableCard filename="provinces">
+            <ProvinceMap
+              runs={baseRuns}
+              activeProvince={
+                quickFilter?.kind === 'province' ? quickFilter.value : null
+              }
+              onSelectProvince={(province) =>
+                selectQuickFilter('province', province)
+              }
+              onClearProvince={clearScope}
+            />
+          </ExportableCard>
+        </DeferredYears>
       </section>
 
       <section id="wall" className={styles.section}>
-        <ExportableCard filename="trackwall">
-          <TrackWall runs={runs} onSelectRun={selectRun} />
-        </ExportableCard>
+        <DeferredYears need="all" minHeight={520} label="轨迹墙">
+          <ExportableCard filename="trackwall">
+            <TrackWall runs={runs} onSelectRun={selectRun} />
+          </ExportableCard>
+        </DeferredYears>
       </section>
 
       <section id="training" className={styles.section}>
@@ -405,10 +503,12 @@ const Index = () => {
           </span>
         </SectionHeader>
 
-        <TrainingAnalysis
-          runs={scopeRuns}
-          scopeLabel={filterNote ?? scopeLabel(scope)}
-        />
+        <DeferredYears need={scopeNeed} minHeight={420} label="训练分析">
+          <TrainingAnalysis
+            runs={scopeRuns}
+            scopeLabel={filterNote ?? scopeLabel(scope)}
+          />
+        </DeferredYears>
       </section>
 
       <section id="explore" className={styles.section}>
@@ -422,84 +522,102 @@ const Index = () => {
           </span>
         </SectionHeader>
 
-        <div className="space-y-4">
-          <div className="card overflow-hidden">
-            <Suspense
-              fallback={
-                <div
-                  aria-busy="true"
-                  aria-label="地图加载中"
-                  style={{
-                    height: 'clamp(360px, 48vw, 600px)',
-                    background: 'var(--border, #1e293b)',
-                  }}
-                />
-              }
-            >
-              <RunMap
-                title={mapTitle}
-                viewState={viewState}
-                geoData={geoData}
-                setViewState={setViewState}
-                changeYear={(year) =>
-                  selectYear(year === 'Total' ? 'all' : year)
+        {/* The map card only mounts once this section is near the viewport,
+            which also defers the maplibre chunk; once someone is here, all
+            history prefetches so the city / type filters list everything. */}
+        <DeferredYears
+          need={scopeNeed}
+          prefetch="all"
+          minHeight={480}
+          label="地图与记录"
+        >
+          <div className="space-y-4">
+            <div className="card overflow-hidden">
+              <Suspense
+                fallback={
+                  <div
+                    aria-busy="true"
+                    aria-label="地图加载中"
+                    style={{
+                      height: 'clamp(360px, 48vw, 600px)',
+                      background: 'var(--border, #1e293b)',
+                    }}
+                  />
                 }
-                thisYear={selectedYear === 'all' ? 'Total' : selectedYear}
+              >
+                <RunMap
+                  title={mapTitle}
+                  viewState={viewState}
+                  geoData={geoData}
+                  setViewState={setViewState}
+                  changeYear={(year) =>
+                    selectYear(year === 'Total' ? 'all' : year)
+                  }
+                  thisYear={selectedYear === 'all' ? 'Total' : selectedYear}
+                />
+              </Suspense>
+            </div>
+
+            <div ref={terrainRef} className="scroll-mt-20">
+              {selectedRun ? (
+                <TerrainCard run={selectedRun} onClose={() => selectRun(null)} />
+              ) : null}
+            </div>
+
+            <div className="card p-4 lg:p-6">
+              <RunTable
+                runs={scopeRuns}
+                selectedRunId={selectedRunId}
+                onSelectRun={selectRun}
+                onClearScope={clearScope}
               />
-            </Suspense>
+            </div>
           </div>
-
-          <div ref={terrainRef} className="scroll-mt-20">
-            {selectedRun ? (
-              <TerrainCard run={selectedRun} onClose={() => selectRun(null)} />
-            ) : null}
-          </div>
-
-          <div className="card p-4 lg:p-6">
-            <RunTable
-              runs={scopeRuns}
-              selectedRunId={selectedRunId}
-              onSelectRun={selectRun}
-              onClearScope={clearScope}
-            />
-          </div>
-        </div>
+        </DeferredYears>
       </section>
 
       <section id="heatmap" className={styles.section}>
-        <ExportableCard filename="heatmap">
-          <CareerHeatmap
-            runs={baseRuns}
-            year={calendarYear}
-            minYear={minYear}
-            maxYear={maxYear}
-            onSelectYear={selectYear}
-            onSelectDate={selectDate}
-          />
-        </ExportableCard>
+        <DeferredYears need="all" minHeight={360} label="贡献热力图">
+          <ExportableCard filename="heatmap">
+            <CareerHeatmap
+              runs={baseRuns}
+              year={calendarYear}
+              minYear={minYear}
+              maxYear={maxYear}
+              onSelectYear={selectYear}
+              onSelectDate={selectDate}
+            />
+          </ExportableCard>
+        </DeferredYears>
       </section>
 
       <section id="calendar" className={styles.section}>
         <div className="card p-4 lg:p-6">
-          <RunCalendar
-            calendar={calendar}
-            selectedMonth={selectedMonth}
-            selectedDate={selectedDate}
-            minYear={minYear}
-            maxYear={maxYear}
-            onSelectMonth={selectMonth}
-            onSelectDate={selectDate}
-            onSelectYear={selectYear}
-          />
-          {selectedDate && dayRuns.length ? (
-            <DayDetail
-              date={selectedDate}
-              runs={dayRuns}
-              selectedRunId={selectedRunId}
-              onSelectRun={selectRun}
-              onClose={() => selectDate(selectedDate)}
+          <DeferredYears
+            need={[String(calendarYear)]}
+            minHeight={320}
+            label={`${calendarYear} 年日历`}
+          >
+            <RunCalendar
+              calendar={buildCalendar(baseRuns, calendarYear)}
+              selectedMonth={selectedMonth}
+              selectedDate={selectedDate}
+              minYear={minYear}
+              maxYear={maxYear}
+              onSelectMonth={selectMonth}
+              onSelectDate={selectDate}
+              onSelectYear={selectYear}
             />
-          ) : null}
+            {selectedDate && dayRuns.length ? (
+              <DayDetail
+                date={selectedDate}
+                runs={dayRuns}
+                selectedRunId={selectedRunId}
+                onSelectRun={selectRun}
+                onClose={() => selectDate(selectedDate)}
+              />
+            ) : null}
+          </DeferredYears>
         </div>
       </section>
 

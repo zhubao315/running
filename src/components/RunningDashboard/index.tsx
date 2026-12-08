@@ -5,21 +5,35 @@ import GoalsCard from './GoalsCard';
 import ExportableCard from './ExportableCard';
 import YearTrend from './YearTrend';
 import {
-  buildYearSeries,
   computeTotals,
+  countIdleWatchRuns,
+  countWithTerrain,
   formatDateCN,
   formatNumber,
   scopeLabel,
   type MetricKey,
   type RunRecord,
   type RunScope,
+  type Totals,
+  type YearPoint,
 } from '@/utils/runningStats';
+import type { YearTotals } from '@/utils/activityStore';
 import styles from './style.module.css';
+
+type CareerScalars = {
+  totals: YearTotals | null;
+  ui: {
+    terrainCount: number | null;
+    idleWatchRuns: number | null;
+    geo: { countries: number; provinces: number; cities: number } | null;
+  } | null;
+  loaded: number;
+  total: number;
+  version: number;
+};
 
 interface IRunningDashboardProps {
   runs: RunRecord[];
-  /** Career runs, narrowed by the city / run-type shortcut but not by year. */
-  baseRuns: RunRecord[];
   scopeRuns: RunRecord[];
   scope: RunScope;
   filterNote: string | null;
@@ -28,11 +42,16 @@ interface IRunningDashboardProps {
   onSelectMonth: (_year: number, _month: number) => void;
   onSelectMetric: (_metric: MetricKey) => void;
   onClearScope: () => void;
+  /** True while the selected scope's year shard is still downloading. */
+  loading?: boolean;
+  /** Build-time engine scalars: complete before any shard arrives. */
+  career?: CareerScalars;
+  /** Engine yearly totals (summary-first) or narrowed by an active quick filter. */
+  yearSeries: YearPoint[];
 }
 
 const RunningDashboard = ({
   runs,
-  baseRuns,
   scopeRuns,
   scope,
   filterNote,
@@ -41,13 +60,20 @@ const RunningDashboard = ({
   onSelectMonth,
   onSelectMetric,
   onClearScope,
+  loading = false,
+  career,
+  yearSeries,
 }: IRunningDashboardProps) => {
-  const careerTotals = useMemo(() => computeTotals(runs), [runs]);
+  // Career-level numbers come from the reconciled build-time summary when
+  // available; computing them from loaded shards is only the fallback path,
+  // and never renders half-history to the user.
+  const careerTotals = career?.totals ?? computeTotals(runs);
+  const terrainRuns =
+    career?.ui?.terrainCount ?? countWithTerrain(runs);
+  const suspiciousLongRuns =
+    career?.ui?.idleWatchRuns ?? countIdleWatchRuns(runs);
+  const footprint = career?.ui?.geo ?? null;
   const scopeTotals = useMemo(() => computeTotals(scopeRuns), [scopeRuns]);
-  const yearSeries = useMemo(
-    () => buildYearSeries(baseRuns),
-    [baseRuns]
-  );
   const filtering =
     scope.year !== 'all' ||
     scope.month !== null ||
@@ -55,40 +81,37 @@ const RunningDashboard = ({
     Boolean(filterNote);
 
   const scopeText = filterNote ?? scopeLabel(scope);
-  const suspiciousLongRuns = useMemo(
-    () =>
-      runs.filter(
-        (run) =>
-          run.seconds > 4 * 3600 &&
-          (run.average_speed ?? 0) * 3.6 < 6
-      ).length,
-    [runs]
-  );
 
   // The watch never reported a climb. The baked 3D terrain does: every scene
   // carries the route's elevation, so the climb can be recovered for the runs
   // that have one. Say how many, and do not pretend the rest are flat.
-  const terrainRuns = useMemo(
-    () => runs.filter((run) => run.climb_terrain != null).length,
-    [runs]
-  );
   const terrainNote = useMemo(() => {
     if (!terrainRuns) {
       return `设备未提供爬升字段（0 / ${formatNumber(
-        runs.length
+        careerTotals.count
       )} 条），因此不展示累计爬升，核心指标用平均配速替代。`;
     }
-    const share = runs.length
-      ? Math.round((terrainRuns / runs.length) * 100)
+    const share = careerTotals.count
+      ? Math.round((terrainRuns / careerTotals.count) * 100)
       : 0;
     return `设备未原生上报爬升，但已通过 ${formatNumber(
       terrainRuns
-    )} / ${formatNumber(runs.length)} 条（${share}%）预烘焙 3D 地形恢复了可信爬升数据；未烘焙的记录仍显示为「—」，不按 0 计入。`;
-  }, [runs.length, terrainRuns]);
+    )} / ${formatNumber(careerTotals.count)} 条（${share}%）预烘焙 3D 地形恢复了可信爬升数据；未烘焙的记录仍显示为「—」，不按 0 计入。`;
+  }, [careerTotals.count, terrainRuns]);
+
+  const dataLoading = (variant: 'metrics' | 'goals') => (
+    <div
+      className={`${styles.skeletonCard} ${
+        variant === 'goals' ? styles.skeletonGoals : styles.skeletonMetrics
+      }`}
+      aria-busy="true"
+      aria-label="当年数据加载中"
+    />
+  );
 
   return (
     <div className={styles.dashboard}>
-      <Profile runs={runs} />
+      <Profile totals={careerTotals as Totals} footprint={footprint} />
 
       <nav className={styles.scopeBar} aria-label="当前筛选范围">
         <span className={styles.scopeCaption}>当前范围</span>
@@ -170,20 +193,28 @@ const RunningDashboard = ({
         ) : null}
       </nav>
 
-      <CoreMetrics totals={scopeTotals} scope={scopeText} />
+      {loading ? (
+        dataLoading('metrics')
+      ) : (
+        <CoreMetrics totals={scopeTotals} scope={scopeText} />
+      )}
 
-      <ExportableCard filename="goals" bare>
-        <GoalsCard
-          runs={runs}
-          year={
-            scope.year === 'all'
-              ? yearSeries.length
-                ? yearSeries[yearSeries.length - 1].year
-                : null
-              : Number(scope.year)
-          }
-        />
-      </ExportableCard>
+      {loading ? (
+        dataLoading('goals')
+      ) : (
+        <ExportableCard filename="goals" bare>
+          <GoalsCard
+            runs={runs}
+            year={
+              scope.year === 'all'
+                ? yearSeries.length
+                  ? yearSeries[yearSeries.length - 1].year
+                  : null
+                : Number(scope.year)
+            }
+          />
+        </ExportableCard>
+      )}
 
       <YearTrend
         series={yearSeries}
@@ -196,7 +227,7 @@ const RunningDashboard = ({
       <details className={styles.dataNotes}>
         <summary>数据说明</summary>
         <p>
-          本页只统计跑步记录：{formatNumber(runs.length)} 条，来自{' '}
+          本页只统计跑步记录：{formatNumber(careerTotals.count)} 条，来自{' '}
           {careerTotals.firstDate} 至 {careerTotals.lastDate}
           。原始数据按 run_id 去重，缺失值显示为「—」，不以 0
           代替；骑行、徒步与健康数据不混入。{terrainNote}

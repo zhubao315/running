@@ -1741,6 +1741,62 @@ button.day:hover {
 }
 
 /* On a phone the backdrop steps back: the numbers and the text come first. */
+.skeletonCard {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--border, #1e293b) 45%, transparent);
+}
+
+/* Match the real blocks' heights (measured 2026-12-08) so data arriving
+   does not push the page around — swapping a card changes nothing. */
+.skeletonMetrics {
+  min-height: 226px;
+}
+
+.skeletonGoals {
+  min-height: 271px;
+}
+
+@media (max-width: 767px) {
+  .skeletonMetrics {
+    min-height: 385px;
+  }
+
+  .skeletonGoals {
+    min-height: 421px;
+  }
+}
+
+.skeletonCard::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in srgb, var(--text-primary, #e2e8f0) 8%, transparent) 50%,
+    transparent 70%
+  );
+  background-size: 220% 100%;
+  animation: skeleton-sweep 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonCard::after {
+    animation: none;
+  }
+}
+
+@keyframes skeleton-sweep {
+  from {
+    background-position: 180% 0;
+  }
+  to {
+    background-position: -60% 0;
+  }
+}
+
 @media (max-width: 768px) {
   .profile::before {
     opacity: 0.16;

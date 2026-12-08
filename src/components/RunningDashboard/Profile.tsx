@@ -1,33 +1,36 @@
-import { useMemo } from 'react';
 import useSiteMetadata from '@/hooks/useSiteMetadata';
 import SportIcon from '@/components/SportIcon';
-import { computeGeo, computeTotals, type RunRecord } from '@/utils/runningStats';
+import type { YearTotals } from '@/utils/activityStore';
 import styles from './style.module.css';
 
 const dotDate = (date: string | null): string =>
   date ? date.replaceAll('-', '.') : '—';
 
 interface IProfileProps {
-  runs: RunRecord[];
+  /** Career totals from the build-time summary — never partial. */
+  totals: YearTotals | null;
+  /** Country / province / city counts, same source. */
+  footprint: { countries: number; provinces: number; cities: number } | null;
 }
 
 /**
  * Compact personal running archive.
  * One identity block + a single row of metadata tags. Counts, KPIs and
  * repeat dates are deliberately left to CoreMetrics — no duplication.
+ * Everything shown here comes from the reconciled career summary, so the
+ * hero is complete on the first paint while detail shards still load.
  */
-const Profile = ({ runs }: IProfileProps) => {
+const Profile = ({ totals, footprint }: IProfileProps) => {
   const meta = useSiteMetadata();
-  const totals = useMemo(() => computeTotals(runs), [runs]);
-  const geo = useMemo(() => computeGeo(runs), [runs]);
 
-  const firstYear = totals.firstDate?.slice(0, 4) ?? '';
-  const lastYear = totals.lastDate?.slice(0, 4) ?? '';
+  const firstYear = totals?.firstDate?.slice(0, 4) ?? '';
+  const lastYear = totals?.lastDate?.slice(0, 4) ?? '';
   const span = firstYear && lastYear ? `${firstYear}—${lastYear}` : '—';
   const sportKey = meta.siteUrl.replace(/\/$/, '').split('/').pop() ?? '';
-  const footprint = geo.countries.length
-    ? `${geo.countries.length}/${geo.provinces.length}/${geo.cities.length}`
-    : '—';
+  const footprintText =
+    footprint && footprint.countries
+      ? `${footprint.countries}/${footprint.provinces}/${footprint.cities}`
+      : '—';
 
   return (
     <section className={styles.profile} aria-labelledby="profile-title">
@@ -46,11 +49,11 @@ const Profile = ({ runs }: IProfileProps) => {
         </div>
         <div className={styles.metaTag}>
           <dt>最近活动</dt>
-          <dd>{dotDate(totals.lastDate)}</dd>
+          <dd>{dotDate(totals?.lastDate ?? null)}</dd>
         </div>
         <div className={styles.metaTag}>
           <dt>跑步足迹</dt>
-          <dd>{footprint}</dd>
+          <dd>{footprintText}</dd>
         </div>
       </dl>
     </section>

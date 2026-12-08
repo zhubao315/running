@@ -1,0 +1,423 @@
+{
+  "site": "running-new-slow",
+  "url": "http://localhost:4324/running/",
+  "theme": "dark",
+  "captured_at": "2026-12-08T07:19:57.722Z",
+  "tool": "playwright-chromium (Node, playwright-core)",
+  "results": [
+    {
+      "viewport": "360",
+      "theme": "dark",
+      "net": "slow-4g",
+      "title": "ACTIVE / 跑步｜zhubao315 的跑步生涯",
+      "lcp_ms": 6128,
+      "cls": 0.0039,
+      "cls_first_screen": 0.0002,
+      "inp_ms": 40,
+      "dom_content_loaded_ms": 4950.5,
+      "load_ms": 4950.5,
+      "first_screen_request_count": 13,
+      "first_screen_script_bytes": 829181,
+      "first_screen_json_bytes": 55303,
+      "first_screen_scene_bytes": 0,
+      "first_screen_scene_requests": 0,
+      "json_requests": 1,
+      "total_bytes_after_interactions": 3601425,
+      "first_screen_top_resources": [
+        {
+          "name": "vendors-f449318d.js",
+          "size": 642139
+        },
+        {
+          "name": "index-bfb69bac.js",
+          "size": 175631
+        },
+        {
+          "name": "index-ebed67b7.css",
+          "size": 80026
+        },
+        {
+          "name": "2026.json",
+          "size": 55303
+        },
+        {
+          "name": "inter-latin-wght-normal.woff2",
+          "size": 48556
+        },
+        {
+          "name": "fira-code-500.woff2",
+          "size": 36576
+        },
+        {
+          "name": "fira-code-400.woff2",
+          "size": 36576
+        },
+        {
+          "name": "zhubao-analytics.js",
+          "size": 11411
+        }
+      ],
+      "shard_requests": 1,
+      "shard_bytes": 55303,
+      "shard_first_end_ms": 6081,
+      "shards": [
+        {
+          "name": "2026.json",
+          "start_ms": 4970,
+          "end_ms": 6081,
+          "size": 55303
+        }
+      ],
+      "map_interactive_after_scroll_ms": 11835,
+      "scene_first_request_after_select_ms": 66,
+      "page_errors": []
+    },
+    {
+      "viewport": "390",
+      "theme": "dark",
+      "net": "slow-4g",
+      "title": "ACTIVE / 跑步｜zhubao315 的跑步生涯",
+      "lcp_ms": 6676,
+      "cls": 0.0032,
+      "cls_first_screen": 0.0001,
+      "inp_ms": 32,
+      "dom_content_loaded_ms": 4944.5,
+      "load_ms": 4944.6,
+      "first_screen_request_count": 15,
+      "first_screen_script_bytes": 829181,
+      "first_screen_json_bytes": 117174,
+      "first_screen_scene_bytes": 0,
+      "first_screen_scene_requests": 0,
+      "json_requests": 2,
+      "total_bytes_after_interactions": 3601425,
+      "first_screen_top_resources": [
+        {
+          "name": "vendors-f449318d.js",
+          "size": 642139
+        },
+        {
+          "name": "index-bfb69bac.js",
+          "size": 175631
+        },
+        {
+          "name": "index-ebed67b7.css",
+          "size": 80026
+        },
+        {
+          "name": "hero-running.webp",
+          "size": 77158
+        },
+        {
+          "name": "2025.json",
+          "size": 61871
+        },
+        {
+          "name": "2026.json",
+          "size": 55303
+        },
+        {
+          "name": "inter-latin-wght-normal.woff2",
+          "size": 48556
+        },
+        {
+          "name": "fira-code-500.woff2",
+          "size": 36576
+        }
+      ],
+      "shard_requests": 2,
+      "shard_bytes": 117174,
+      "shard_first_end_ms": 6780,
+      "shards": [
+        {
+          "name": "2026.json",
+          "start_ms": 4977,
+          "end_ms": 6735,
+          "size": 55303
+        },
+        {
+          "name": "2025.json",
+          "start_ms": 4977,
+          "end_ms": 6780,
+          "size": 61871
+        }
+      ],
+      "map_interactive_after_scroll_ms": 11829,
+      "scene_first_request_after_select_ms": 59,
+      "page_errors": []
+    },
+    {
+      "viewport": "430",
+      "theme": "dark",
+      "net": "slow-4g",
+      "title": "ACTIVE / 跑步｜zhubao315 的跑步生涯",
+      "lcp_ms": 6692,
+      "cls": 0.0193,
+      "cls_first_screen": 0.0001,
+      "inp_ms": 24,
+      "dom_content_loaded_ms": 4950.2,
+      "load_ms": 4950.3,
+      "first_screen_request_count": 15,
+      "first_screen_script_bytes": 829181,
+      "first_screen_json_bytes": 117174,
+      "first_screen_scene_bytes": 0,
+      "first_screen_scene_requests": 0,
+      "json_requests": 2,
+      "total_bytes_after_interactions": 3601425,
+      "first_screen_top_resources": [
+        {
+          "name": "vendors-f449318d.js",
+          "size": 642139
+        },
+        {
+          "name": "index-bfb69bac.js",
+          "size": 175631
+        },
+        {
+          "name": "index-ebed67b7.css",
+          "size": 80026
+        },
+        {
+          "name": "hero-running.webp",
+          "size": 77158
+        },
+        {
+          "name": "2025.json",
+          "size": 61871
+        },
+        {
+          "name": "2026.json",
+          "size": 55303
+        },
+        {
+          "name": "inter-latin-wght-normal.woff2",
+          "size": 48556
+        },
+        {
+          "name": "fira-code-500.woff2",
+          "size": 36576
+        }
+      ],
+      "shard_requests": 2,
+      "shard_bytes": 117174,
+      "shard_first_end_ms": 6779,
+      "shards": [
+        {
+          "name": "2026.json",
+          "start_ms": 4981,
+          "end_ms": 6734,
+          "size": 55303
+        },
+        {
+          "name": "2025.json",
+          "start_ms": 4981,
+          "end_ms": 6779,
+          "size": 61871
+        }
+      ],
+      "map_interactive_after_scroll_ms": 11823,
+      "scene_first_request_after_select_ms": 58,
+      "page_errors": []
+    },
+    {
+      "viewport": "768",
+      "theme": "dark",
+      "net": "slow-4g",
+      "title": "ACTIVE / 跑步｜zhubao315 的跑步生涯",
+      "lcp_ms": 6720,
+      "cls": 0.0214,
+      "cls_first_screen": 0.0204,
+      "inp_ms": 40,
+      "dom_content_loaded_ms": 4944.4,
+      "load_ms": 4944.4,
+      "first_screen_request_count": 14,
+      "first_screen_script_bytes": 829181,
+      "first_screen_json_bytes": 55303,
+      "first_screen_scene_bytes": 0,
+      "first_screen_scene_requests": 0,
+      "json_requests": 1,
+      "total_bytes_after_interactions": 3601425,
+      "first_screen_top_resources": [
+        {
+          "name": "vendors-f449318d.js",
+          "size": 642139
+        },
+        {
+          "name": "index-bfb69bac.js",
+          "size": 175631
+        },
+        {
+          "name": "index-ebed67b7.css",
+          "size": 80026
+        },
+        {
+          "name": "hero-running.webp",
+          "size": 77158
+        },
+        {
+          "name": "2026.json",
+          "size": 55303
+        },
+        {
+          "name": "inter-latin-wght-normal.woff2",
+          "size": 48556
+        },
+        {
+          "name": "fira-code-500.woff2",
+          "size": 36576
+        },
+        {
+          "name": "fira-code-400.woff2",
+          "size": 36576
+        }
+      ],
+      "shard_requests": 1,
+      "shard_bytes": 55303,
+      "shard_first_end_ms": 6855,
+      "shards": [
+        {
+          "name": "2026.json",
+          "start_ms": 4978,
+          "end_ms": 6855,
+          "size": 55303
+        }
+      ],
+      "map_interactive_after_scroll_ms": 11820,
+      "scene_first_request_after_select_ms": 59,
+      "page_errors": []
+    },
+    {
+      "viewport": "1024",
+      "theme": "dark",
+      "net": "slow-4g",
+      "title": "ACTIVE / 跑步｜zhubao315 的跑步生涯",
+      "lcp_ms": 7536,
+      "cls": 0.0113,
+      "cls_first_screen": 0.0012,
+      "inp_ms": 40,
+      "dom_content_loaded_ms": 4950.6,
+      "load_ms": 4950.6,
+      "first_screen_request_count": 13,
+      "first_screen_script_bytes": 829181,
+      "first_screen_json_bytes": 55303,
+      "first_screen_scene_bytes": 0,
+      "first_screen_scene_requests": 0,
+      "json_requests": 1,
+      "total_bytes_after_interactions": 3601425,
+      "first_screen_top_resources": [
+        {
+          "name": "vendors-f449318d.js",
+          "size": 642139
+        },
+        {
+          "name": "index-bfb69bac.js",
+          "size": 175631
+        },
+        {
+          "name": "index-ebed67b7.css",
+          "size": 80026
+        },
+        {
+          "name": "2026.json",
+          "size": 55303
+        },
+        {
+          "name": "inter-latin-wght-normal.woff2",
+          "size": 48556
+        },
+        {
+          "name": "fira-code-500.woff2",
+          "size": 36576
+        },
+        {
+          "name": "fira-code-400.woff2",
+          "size": 36576
+        },
+        {
+          "name": "zhubao-analytics.js",
+          "size": 11411
+        }
+      ],
+      "shard_requests": 1,
+      "shard_bytes": 55303,
+      "shard_first_end_ms": 6120,
+      "shards": [
+        {
+          "name": "2026.json",
+          "start_ms": 4970,
+          "end_ms": 6120,
+          "size": 55303
+        }
+      ],
+      "map_interactive_after_scroll_ms": 11825,
+      "scene_first_request_after_select_ms": 71,
+      "page_errors": []
+    },
+    {
+      "viewport": "1440",
+      "theme": "dark",
+      "net": "slow-4g",
+      "title": "ACTIVE / 跑步｜zhubao315 的跑步生涯",
+      "lcp_ms": 6740,
+      "cls": 0.0081,
+      "cls_first_screen": 0.0036,
+      "inp_ms": 40,
+      "dom_content_loaded_ms": 4945.9,
+      "load_ms": 4945.9,
+      "first_screen_request_count": 14,
+      "first_screen_script_bytes": 829181,
+      "first_screen_json_bytes": 55303,
+      "first_screen_scene_bytes": 0,
+      "first_screen_scene_requests": 0,
+      "json_requests": 1,
+      "total_bytes_after_interactions": 3601425,
+      "first_screen_top_resources": [
+        {
+          "name": "vendors-f449318d.js",
+          "size": 642139
+        },
+        {
+          "name": "index-bfb69bac.js",
+          "size": 175631
+        },
+        {
+          "name": "index-ebed67b7.css",
+          "size": 80026
+        },
+        {
+          "name": "hero-running.webp",
+          "size": 77158
+        },
+        {
+          "name": "2026.json",
+          "size": 55303
+        },
+        {
+          "name": "inter-latin-wght-normal.woff2",
+          "size": 48556
+        },
+        {
+          "name": "fira-code-500.woff2",
+          "size": 36576
+        },
+        {
+          "name": "fira-code-400.woff2",
+          "size": 36576
+        }
+      ],
+      "shard_requests": 1,
+      "shard_bytes": 55303,
+      "shard_first_end_ms": 6841,
+      "shards": [
+        {
+          "name": "2026.json",
+          "start_ms": 4981,
+          "end_ms": 6841,
+          "size": 55303
+        }
+      ],
+      "map_interactive_after_scroll_ms": 11815,
+      "scene_first_request_after_select_ms": 61,
+      "page_errors": []
+    }
+  ]
+}

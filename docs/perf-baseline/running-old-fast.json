@@ -1,0 +1,369 @@
+{
+  "site": "running-old-fast",
+  "url": "http://localhost:4323/running/",
+  "theme": "dark",
+  "captured_at": "2026-12-08T07:30:46.017Z",
+  "tool": "playwright-chromium (Node, playwright-core)",
+  "results": [
+    {
+      "viewport": "360",
+      "theme": "dark",
+      "net": "fast",
+      "title": "ACTIVE / 跑步｜zhubao315 的跑步生涯",
+      "lcp_ms": 208,
+      "cls": 0.0003,
+      "cls_first_screen": 0.0003,
+      "inp_ms": 288,
+      "dom_content_loaded_ms": 44.7,
+      "load_ms": 44.7,
+      "first_screen_request_count": 19,
+      "first_screen_script_bytes": 2464985,
+      "first_screen_json_bytes": 695764,
+      "first_screen_scene_bytes": 0,
+      "first_screen_scene_requests": 0,
+      "json_requests": 1,
+      "total_bytes_after_interactions": 4195326,
+      "first_screen_top_resources": [
+        {
+          "name": "maplibre-gl-28323528.js",
+          "size": 802758
+        },
+        {
+          "name": "activities-59a06f5b.js",
+          "size": 763150
+        },
+        {
+          "name": "tracks-2026.json",
+          "size": 695764
+        },
+        {
+          "name": "vendors-f449318d.js",
+          "size": 642139
+        },
+        {
+          "name": "index-b3cfb371.js",
+          "size": 163470
+        },
+        {
+          "name": "index-5e767be1.css",
+          "size": 78216
+        },
+        {
+          "name": "hero-running.webp",
+          "size": 77158
+        },
+        {
+          "name": "index-2b60a76a.css",
+          "size": 68835
+        }
+      ],
+      "shard_requests": 0,
+      "shard_bytes": 0,
+      "shard_first_end_ms": 0,
+      "shards": [],
+      "map_interactive_after_scroll_ms": 7,
+      "scene_first_request_after_select_ms": 66,
+      "page_errors": []
+    },
+    {
+      "viewport": "390",
+      "theme": "dark",
+      "net": "fast",
+      "title": "ACTIVE / 跑步｜zhubao315 的跑步生涯",
+      "lcp_ms": 172,
+      "cls": 0.0064,
+      "cls_first_screen": 0.0064,
+      "inp_ms": 264,
+      "dom_content_loaded_ms": 43.1,
+      "load_ms": 43.8,
+      "first_screen_request_count": 19,
+      "first_screen_script_bytes": 2464985,
+      "first_screen_json_bytes": 695764,
+      "first_screen_scene_bytes": 0,
+      "first_screen_scene_requests": 0,
+      "json_requests": 1,
+      "total_bytes_after_interactions": 4195326,
+      "first_screen_top_resources": [
+        {
+          "name": "maplibre-gl-28323528.js",
+          "size": 802758
+        },
+        {
+          "name": "activities-59a06f5b.js",
+          "size": 763150
+        },
+        {
+          "name": "tracks-2026.json",
+          "size": 695764
+        },
+        {
+          "name": "vendors-f449318d.js",
+          "size": 642139
+        },
+        {
+          "name": "index-b3cfb371.js",
+          "size": 163470
+        },
+        {
+          "name": "index-5e767be1.css",
+          "size": 78216
+        },
+        {
+          "name": "hero-running.webp",
+          "size": 77158
+        },
+        {
+          "name": "index-2b60a76a.css",
+          "size": 68835
+        }
+      ],
+      "shard_requests": 0,
+      "shard_bytes": 0,
+      "shard_first_end_ms": 0,
+      "shards": [],
+      "map_interactive_after_scroll_ms": 6,
+      "scene_first_request_after_select_ms": 62,
+      "page_errors": []
+    },
+    {
+      "viewport": "430",
+      "theme": "dark",
+      "net": "fast",
+      "title": "ACTIVE / 跑步｜zhubao315 的跑步生涯",
+      "lcp_ms": 204,
+      "cls": 0.0004,
+      "cls_first_screen": 0.0004,
+      "inp_ms": 272,
+      "dom_content_loaded_ms": 57.6,
+      "load_ms": 58.4,
+      "first_screen_request_count": 19,
+      "first_screen_script_bytes": 2464985,
+      "first_screen_json_bytes": 695764,
+      "first_screen_scene_bytes": 0,
+      "first_screen_scene_requests": 0,
+      "json_requests": 1,
+      "total_bytes_after_interactions": 4195326,
+      "first_screen_top_resources": [
+        {
+          "name": "maplibre-gl-28323528.js",
+          "size": 802758
+        },
+        {
+          "name": "activities-59a06f5b.js",
+          "size": 763150
+        },
+        {
+          "name": "tracks-2026.json",
+          "size": 695764
+        },
+        {
+          "name": "vendors-f449318d.js",
+          "size": 642139
+        },
+        {
+          "name": "index-b3cfb371.js",
+          "size": 163470
+        },
+        {
+          "name": "index-5e767be1.css",
+          "size": 78216
+        },
+        {
+          "name": "hero-running.webp",
+          "size": 77158
+        },
+        {
+          "name": "index-2b60a76a.css",
+          "size": 68835
+        }
+      ],
+      "shard_requests": 0,
+      "shard_bytes": 0,
+      "shard_first_end_ms": 0,
+      "shards": [],
+      "map_interactive_after_scroll_ms": 4,
+      "scene_first_request_after_select_ms": 62,
+      "page_errors": []
+    },
+    {
+      "viewport": "768",
+      "theme": "dark",
+      "net": "fast",
+      "title": "ACTIVE / 跑步｜zhubao315 的跑步生涯",
+      "lcp_ms": 180,
+      "cls": 0.0009,
+      "cls_first_screen": 0.0009,
+      "inp_ms": 296,
+      "dom_content_loaded_ms": 45.3,
+      "load_ms": 45.9,
+      "first_screen_request_count": 23,
+      "first_screen_script_bytes": 2464985,
+      "first_screen_json_bytes": 695764,
+      "first_screen_scene_bytes": 0,
+      "first_screen_scene_requests": 0,
+      "json_requests": 2,
+      "total_bytes_after_interactions": 4195326,
+      "first_screen_top_resources": [
+        {
+          "name": "maplibre-gl-28323528.js",
+          "size": 802758
+        },
+        {
+          "name": "activities-59a06f5b.js",
+          "size": 763150
+        },
+        {
+          "name": "tracks-2026.json",
+          "size": 695764
+        },
+        {
+          "name": "vendors-f449318d.js",
+          "size": 642139
+        },
+        {
+          "name": "index-b3cfb371.js",
+          "size": 163470
+        },
+        {
+          "name": "index-5e767be1.css",
+          "size": 78216
+        },
+        {
+          "name": "hero-running.webp",
+          "size": 77158
+        },
+        {
+          "name": "index-2b60a76a.css",
+          "size": 68835
+        }
+      ],
+      "shard_requests": 0,
+      "shard_bytes": 0,
+      "shard_first_end_ms": 0,
+      "shards": [],
+      "map_interactive_after_scroll_ms": 7,
+      "scene_first_request_after_select_ms": 249,
+      "page_errors": []
+    },
+    {
+      "viewport": "1024",
+      "theme": "dark",
+      "net": "fast",
+      "title": "ACTIVE / 跑步｜zhubao315 的跑步生涯",
+      "lcp_ms": 192,
+      "cls": 0.0008,
+      "cls_first_screen": 0.0008,
+      "inp_ms": 328,
+      "dom_content_loaded_ms": 42.5,
+      "load_ms": 43.2,
+      "first_screen_request_count": 22,
+      "first_screen_script_bytes": 2464985,
+      "first_screen_json_bytes": 695764,
+      "first_screen_scene_bytes": 0,
+      "first_screen_scene_requests": 0,
+      "json_requests": 2,
+      "total_bytes_after_interactions": 4195326,
+      "first_screen_top_resources": [
+        {
+          "name": "maplibre-gl-28323528.js",
+          "size": 802758
+        },
+        {
+          "name": "activities-59a06f5b.js",
+          "size": 763150
+        },
+        {
+          "name": "tracks-2026.json",
+          "size": 695764
+        },
+        {
+          "name": "vendors-f449318d.js",
+          "size": 642139
+        },
+        {
+          "name": "index-b3cfb371.js",
+          "size": 163470
+        },
+        {
+          "name": "index-5e767be1.css",
+          "size": 78216
+        },
+        {
+          "name": "hero-running.webp",
+          "size": 77158
+        },
+        {
+          "name": "index-2b60a76a.css",
+          "size": 68835
+        }
+      ],
+      "shard_requests": 0,
+      "shard_bytes": 0,
+      "shard_first_end_ms": 0,
+      "shards": [],
+      "map_interactive_after_scroll_ms": 7,
+      "scene_first_request_after_select_ms": 141,
+      "page_errors": []
+    },
+    {
+      "viewport": "1440",
+      "theme": "dark",
+      "net": "fast",
+      "title": "ACTIVE / 跑步｜zhubao315 的跑步生涯",
+      "lcp_ms": 196,
+      "cls": 0.0005,
+      "cls_first_screen": 0.0005,
+      "inp_ms": 176,
+      "dom_content_loaded_ms": 54.4,
+      "load_ms": 55.5,
+      "first_screen_request_count": 23,
+      "first_screen_script_bytes": 2464985,
+      "first_screen_json_bytes": 695764,
+      "first_screen_scene_bytes": 0,
+      "first_screen_scene_requests": 0,
+      "json_requests": 2,
+      "total_bytes_after_interactions": 4195326,
+      "first_screen_top_resources": [
+        {
+          "name": "maplibre-gl-28323528.js",
+          "size": 802758
+        },
+        {
+          "name": "activities-59a06f5b.js",
+          "size": 763150
+        },
+        {
+          "name": "tracks-2026.json",
+          "size": 695764
+        },
+        {
+          "name": "vendors-f449318d.js",
+          "size": 642139
+        },
+        {
+          "name": "index-b3cfb371.js",
+          "size": 163470
+        },
+        {
+          "name": "index-5e767be1.css",
+          "size": 78216
+        },
+        {
+          "name": "hero-running.webp",
+          "size": 77158
+        },
+        {
+          "name": "index-2b60a76a.css",
+          "size": 68835
+        }
+      ],
+      "shard_requests": 0,
+      "shard_bytes": 0,
+      "shard_first_end_ms": 0,
+      "shards": [],
+      "map_interactive_after_scroll_ms": 5,
+      "scene_first_request_after_select_ms": 151,
+      "page_errors": []
+    }
+  ]
+}
