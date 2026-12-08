@@ -240,8 +240,13 @@ for (const scope of scopes) {
             countries: stats.computeGeo(runs).countries.length,
             provinces: stats.computeGeo(runs).provinces.length,
             cities: stats.computeGeo(runs).cities.length,
+            homeProvince: stats.computeGeo(runs).homeProvince ?? null,
           }
         : null,
+    // Site-specific additions (e.g. cycling's hrFirstYear), engine-owned.
+    ...(typeof stats.buildUiScalars === 'function'
+      ? stats.buildUiScalars(runs)
+      : {}),
   };
 
   const shardTotal = shardList.reduce((n, s) => n + s.count, 0);
