@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "site": "running",
-  "generated_at": "2026-12-12T09:14:29.963Z",
+  "generated_at": "2026-12-13T07:23:33.674Z",
   "latest_activity_date": "2026-12-12",
   "activity_count": 2050,
-  "source_updated_at": "2026-12-12T09:14:29Z",
+  "source_updated_at": "2026-12-13T07:23:33Z",
   "data_checksum": "sha256:e93d6693a19a62db5d8488a7cd8444624c2e44af1eddba7cee37a43c5063578a",
-  "build_version": "f86fe44",
+  "build_version": "a6de4d4",
   "status": "ok"
 }
