@@ -116,9 +116,15 @@ const TrackWall = ({ runs, onSelectRun }: ITrackWallProps) => {
             type="button"
             className={`${styles.wallCard} ${path ? '' : styles.wallCardEmpty}`}
             onClick={() => onSelectRun(run.run_id)}
-            aria-label={`${run.start_date_local.slice(5, 10)} · ${run.start_date_local.slice(0, 10)} · ${formatDistanceKm(
-              run.distance / 1000
-            )} km${path ? '' : ' · 无 GPS · 无轨迹'}`}
+            /* a11y 2026-12-15：无轨迹卡的可见文本拼接（"无 GPS04-14"）无法被任何 aria-label
+               包含（axe 复扫实证）；空卡改用 name-from-contents，有轨迹卡保留描述性标签 */
+            aria-label={
+              path
+                ? `${run.start_date_local.slice(5, 10)} · ${run.start_date_local.slice(0, 10)} · ${formatDistanceKm(
+                    run.distance / 1000
+                  )} km`
+                : undefined
+            }
           >
             {path ? (
               <svg viewBox="0 0 100 100" className={styles.wallSvg}>
