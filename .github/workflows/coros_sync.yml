@@ -18,10 +18,12 @@ on:
         required: false
         default: '10'
   schedule:
-    # 02:10 Asia/Shanghai — six hours ahead of the old 08:10 slot: GitHub
-    # fired that trigger 5-7 h late every day in November, so the site
-    # updated after lunch; this slot lands near 08:10 Beijing anyway.
-    - cron: '10 18 * * *'
+    # 2026-12-15：每天 4 个槽位（UTC 0/6/12/18 点的 :10），漂移不再决定新鲜度。
+    # 实测 12 月以来 GitHub 调度漂移已达 13-15 h（11 月注释预估 5-7 h），
+    # 单槽位 '10 18 * * *' 实际落在北京 15:30-18:30，早上看站数据最多旧 24-48 h。
+    # 增量同步无新数据时 0 FIT 下载（配额账本当日归还未用额度），成本可忽略；
+    # 无新数据 → 无 commit → 不触发 deploy，Pages 不会被空跑。
+    - cron: '10 0,6,12,18 * * *'
   push:
     branches:
       - main
