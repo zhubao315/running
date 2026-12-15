@@ -127,7 +127,12 @@ def collect_shard_metrics(resources: list[dict]) -> dict:
         "shard_bytes": sum(r["size"] for r in shards),
         "shard_first_end_ms": max((r["end"] for r in shards), default=0),
         "shards": [
-            {"name": r["name"], "start_ms": r["start"], "end_ms": r["end"], "size": r["size"]}
+            {
+                "name": r["name"],
+                "start_ms": r["start"],
+                "end_ms": r["end"],
+                "size": r["size"],
+            }
             for r in sorted(shards, key=lambda r: r["start"])
         ],
     }
@@ -139,7 +144,9 @@ def run_interactions(page) -> dict:
     wait once they ask", never counting the initial load twice."""
     result: dict = {}
 
-    page.evaluate("document.getElementById('explore')?.scrollIntoView({behavior:'instant',block:'start'})")
+    page.evaluate(
+        "document.getElementById('explore')?.scrollIntoView({behavior:'instant',block:'start'})"
+    )
     t0 = page.evaluate("performance.now()")
     try:
         page.wait_for_selector("#explore canvas", timeout=45000)
@@ -159,7 +166,9 @@ def run_interactions(page) -> dict:
                  (r) => r.name.includes('loadScene') || r.name.includes('.scene'))""",
             timeout=30000,
         )
-        result["scene_first_request_after_select_ms"] = round(page.evaluate("performance.now()") - t1, 1)
+        result["scene_first_request_after_select_ms"] = round(
+            page.evaluate("performance.now()") - t1, 1
+        )
     except Exception:
         result["scene_first_request_after_select_ms"] = None
 
@@ -168,7 +177,9 @@ def run_interactions(page) -> dict:
     return result
 
 
-def collect_one(browser, url: str, viewport: dict, theme: str, net: str, interact: bool) -> dict:
+def collect_one(
+    browser, url: str, viewport: dict, theme: str, net: str, interact: bool
+) -> dict:
     context = browser.new_context(
         viewport={"width": viewport["width"], "height": viewport["height"]},
         device_scale_factor=1,
@@ -248,9 +259,19 @@ def main() -> None:
         browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
         for viewport in VIEWPORTS:
             for net in args.nets.split(","):
-                print(f"[{args.site}] {viewport['name']} / {args.theme} / {net} ...", flush=True)
+                print(
+                    f"[{args.site}] {viewport['name']} / {args.theme} / {net} ...",
+                    flush=True,
+                )
                 results.append(
-                    collect_one(browser, args.url, viewport, args.theme, net, not args.no_interact)
+                    collect_one(
+                        browser,
+                        args.url,
+                        viewport,
+                        args.theme,
+                        net,
+                        not args.no_interact,
+                    )
                 )
         browser.close()
 
