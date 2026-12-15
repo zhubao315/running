@@ -246,9 +246,11 @@ const CareerHeatmap = ({
                   <span key={index}>{label}</span>
                 ))}
               </div>
+              {/* a11y 2026-12-15：role="grid" 要求 row 子元素（axe aria-required-children critical）；
+                  日历热力图为扁平按钮阵列，group 是正确语义 */}
               <div
                 className={styles.heatGrid}
-                role="grid"
+                role="group"
                 aria-label={`${viewYear} 年逐日跑量`}
               >
                 {weeks.map((week, wIndex) =>

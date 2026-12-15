@@ -50,7 +50,7 @@ const ExportableCard = ({
           data-export-ui="1"
           onClick={exportPng}
           disabled={busy}
-          aria-label={`将本区域导出为 PNG 图片${busy ? '（导出中）' : ''}`}
+          aria-label={`${busy ? '导出中…' : '导出 PNG'}：将本区域导出为 PNG 图片`}
         >
           {busy ? '导出中…' : '导出 PNG'}
         </button>
