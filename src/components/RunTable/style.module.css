@@ -124,7 +124,7 @@
 .runClock {
   margin-left: 0.35rem;
   font-size: 0.75rem;
-  opacity: 0.65;
+  /* a11y 2026-12-15：原 opacity 0.65 合成 3.27:1 不达标（axe 实测，x80 节点） */
 }
 
 .badge3d {

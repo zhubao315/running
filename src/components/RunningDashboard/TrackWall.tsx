@@ -116,9 +116,9 @@ const TrackWall = ({ runs, onSelectRun }: ITrackWallProps) => {
             type="button"
             className={`${styles.wallCard} ${path ? '' : styles.wallCardEmpty}`}
             onClick={() => onSelectRun(run.run_id)}
-            aria-label={`${run.start_date_local.slice(0, 10)} ${formatDistanceKm(
+            aria-label={`${run.start_date_local.slice(5, 10)} · ${run.start_date_local.slice(0, 10)} · ${formatDistanceKm(
               run.distance / 1000
-            )} km${path ? '' : '，无轨迹'}`}
+            )} km${path ? '' : ' · 无 GPS · 无轨迹'}`}
           >
             {path ? (
               <svg viewBox="0 0 100 100" className={styles.wallSvg}>
