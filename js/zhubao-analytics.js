@@ -55,6 +55,7 @@
   var repo = script.getAttribute('data-repo') || boot.repo || '';
   var pageType = script.getAttribute('data-page-type') || boot.page_type || resolvePageType();
   var spaMode = script.getAttribute('data-spa') === 'true' || boot.spa === true;
+  var deferInit = script.getAttribute('data-defer') === 'idle' || boot.defer === 'idle';
 
   function resolvePageType() {
     var p = window.location.pathname.toLowerCase();
@@ -100,6 +101,26 @@
     return clean;
   }
 
+  // PostHog also stores initial/current URL and referrer fields we do not set.
+  // Redact every URL-like property recursively, not just the two we know about.
+  function looksLikeUrl(value) {
+    return typeof value === 'string' &&
+      (/^(https?:)?\/\//i.test(value) || /^\//.test(value) || value.indexOf('?') !== -1);
+  }
+
+  function redactUrls(value) {
+    if (!value || typeof value !== 'object') return value;
+    Object.keys(value).forEach(function (key) {
+      var item = value[key];
+      if (typeof item === 'string' && /(url|referrer|href)/i.test(key) && looksLikeUrl(item)) {
+        value[key] = sanitizeUrl(item);
+      } else if (item && typeof item === 'object') {
+        redactUrls(item);
+      }
+    });
+    return value;
+  }
+
   // Official PostHog JS snippet (US Cloud). Loads the SDK async via array.js.
   !function (t, e) {
     var o, n, p, r;
@@ -139,42 +160,35 @@
     schema_version: SCHEMA_VERSION
   };
 
-  window.posthog.init(TOKEN, {
-    api_host: API_HOST,
-    defaults: '2026-08-30',
-    capture_pageview: false,
-    capture_pageleave: false,
-    autocapture: false,
-    capture_dead_clicks: false,
-    capture_exceptions: false,
-    capture_heatmaps: false,
-    capture_performance: false,
-    disable_session_recording: true,
-    disable_surveys: true,
-    respect_dnt: true,
-    person_profiles: 'identified_only',
-    persistence: 'localStorage',
-    secure_cookie: true,
-    property_denylist: FORBIDDEN,
-    logs: { captureConsoleLogs: false },
-    before_send: function (event) {
-      if (!event) return null;
-      if (event.properties) {
-        if (event.properties.$current_url) {
-          event.properties.$current_url = sanitizeUrl(event.properties.$current_url);
-        }
-        if (event.properties.$referrer) {
-          event.properties.$referrer = sanitizeUrl(event.properties.$referrer);
-        }
-        event.properties = scrub(event.properties);
+  function bootstrap() {
+    window.posthog.init(TOKEN, {
+      api_host: API_HOST,
+      defaults: '2026-08-30',
+      capture_pageview: false,
+      capture_pageleave: false,
+      autocapture: false,
+      capture_dead_clicks: false,
+      capture_exceptions: false,
+      capture_heatmaps: false,
+      capture_performance: false,
+      disable_session_recording: true,
+      disable_surveys: true,
+      respect_dnt: true,
+      person_profiles: 'identified_only',
+      persistence: 'localStorage',
+      secure_cookie: true,
+      property_denylist: FORBIDDEN,
+      logs: { captureConsoleLogs: false },
+      before_send: function (event) {
+        if (!event) return null;
+        if (event.properties) event.properties = scrub(redactUrls(event.properties));
+        if (event.$set) event.$set = scrub(redactUrls(event.$set));
+        if (event.$set_once) event.$set_once = scrub(redactUrls(event.$set_once));
+        return event;
       }
-      if (event.$set) event.$set = scrub(event.$set);
-      if (event.$set_once) event.$set_once = scrub(event.$set_once);
-      return event;
-    }
-  });
-
-  window.posthog.register(common);
+    });
+    window.posthog.register(common);
+  }
 
   function track(event, properties) {
     if (!event || typeof event !== 'string') return;
@@ -202,7 +216,28 @@
     track('page_view', pageView);
   }
 
-  sendPageView();
+  // Deferred mode: init and the first page_view run off the critical path so
+  // array.js never competes with first-paint work. Non-deferred sites are
+  // unchanged. Navigation before init is queued by PostHog's stub.
+  function start() {
+    bootstrap();
+    sendPageView();
+  }
+
+  if (deferInit) {
+    var scheduleIdle = (typeof window.requestIdleCallback === 'function')
+      ? function (fn) { window.requestIdleCallback(fn, { timeout: 3000 }); }
+      : function (fn) { window.setTimeout(fn, 1500); };
+    // Wait for window.load (all first-paint resources settled), then idle.
+    var afterLoad = function () { scheduleIdle(start); };
+    if (document.readyState === 'complete') {
+      afterLoad();
+    } else {
+      window.addEventListener('load', afterLoad, { once: true });
+    }
+  } else {
+    start();
+  }
 
   // SPA support: history navigation and (optionally) document title changes.
   window.addEventListener('popstate', function () { setTimeout(sendPageView, 0); });

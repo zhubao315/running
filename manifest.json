@@ -1,18 +1,20 @@
 {
-  "_activities-5a3d52d7.js": {
-    "file": "assets/activities-5a3d52d7.js"
-  },
-  "_loadScene-1461f3a5.js": {
-    "file": "assets/loadScene-1461f3a5.js",
+  "_loadScene-f49c7021.js": {
+    "file": "assets/loadScene-f49c7021.js",
     "imports": [
-      "_vendors-9afa3936.js"
+      "_vendors-f449318d.js"
     ]
   },
-  "_vendors-9afa3936.js": {
-    "css": [
-      "assets/vendors-b9e2e652.css"
+  "_maplibre-gl-28323528.js": {
+    "file": "assets/maplibre-gl-28323528.js",
+    "imports": [
+      "_vendors-f449318d.js"
     ],
-    "file": "assets/vendors-9afa3936.js"
+    "isDynamicEntry": true
+  },
+  "_vendors-f449318d.js": {
+    "file": "assets/vendors-f449318d.js",
+    "isDynamicEntry": true
   },
   "assets/end.svg": {
     "file": "assets/end-a91503f9.svg",
@@ -23,52 +25,79 @@
     "src": "assets/start.svg"
   },
   "index.css": {
-    "file": "assets/index-9d3089f7.css",
+    "file": "assets/index-8dfe2092.css",
     "src": "index.css"
   },
   "index.html": {
     "css": [
-      "assets/index-9d3089f7.css"
+      "assets/index-8dfe2092.css"
     ],
     "dynamicImports": [
       "src/vert/VertTerrain.tsx",
-      "src/vert/ElevationPanel.tsx"
+      "src/vert/ElevationPanel.tsx",
+      "_vendors-f449318d.js",
+      "_vendors-f449318d.js",
+      "src/static/run_countries.ts",
+      "src/components/RunMap/index.tsx"
     ],
-    "file": "assets/index-40a0af25.js",
+    "file": "assets/index-7394b95a.js",
     "imports": [
-      "_vendors-9afa3936.js",
-      "_activities-5a3d52d7.js"
+      "_vendors-f449318d.js"
     ],
     "isEntry": true,
     "src": "index.html"
   },
-  "src/vert/ElevationPanel.tsx": {
-    "file": "assets/ElevationPanel-dc5d0fbb.js",
+  "src/components/RunMap/index.css": {
+    "file": "assets/index-2b60a76a.css",
+    "src": "src/components/RunMap/index.css"
+  },
+  "src/components/RunMap/index.tsx": {
+    "css": [
+      "assets/index-2b60a76a.css"
+    ],
+    "dynamicImports": [
+      "_maplibre-gl-28323528.js"
+    ],
+    "file": "assets/index-b97aa87f.js",
     "imports": [
-      "_vendors-9afa3936.js",
-      "_loadScene-1461f3a5.js"
+      "_vendors-f449318d.js",
+      "index.html"
+    ],
+    "isDynamicEntry": true,
+    "src": "src/components/RunMap/index.tsx"
+  },
+  "src/static/run_countries.ts": {
+    "file": "assets/run_countries-fa7d7c97.js",
+    "imports": [
+      "index.html",
+      "_vendors-f449318d.js"
+    ],
+    "isDynamicEntry": true,
+    "src": "src/static/run_countries.ts"
+  },
+  "src/vert/ElevationPanel.tsx": {
+    "file": "assets/ElevationPanel-4eac8b17.js",
+    "imports": [
+      "_vendors-f449318d.js",
+      "_loadScene-f49c7021.js"
     ],
     "isDynamicEntry": true,
     "src": "src/vert/ElevationPanel.tsx"
   },
   "src/vert/VertTerrain.css": {
-    "file": "assets/VertTerrain-1cc01152.css",
+    "file": "assets/VertTerrain-83c0530a.css",
     "src": "src/vert/VertTerrain.css"
   },
   "src/vert/VertTerrain.tsx": {
     "css": [
-      "assets/VertTerrain-1cc01152.css"
+      "assets/VertTerrain-83c0530a.css"
     ],
-    "file": "assets/VertTerrain-3add3508.js",
+    "file": "assets/VertTerrain-a9beae14.js",
     "imports": [
-      "_vendors-9afa3936.js",
-      "_loadScene-1461f3a5.js"
+      "_vendors-f449318d.js",
+      "_loadScene-f49c7021.js"
     ],
     "isDynamicEntry": true,
     "src": "src/vert/VertTerrain.tsx"
-  },
-  "vendors.css": {
-    "file": "assets/vendors-b9e2e652.css",
-    "src": "vendors.css"
   }
 }

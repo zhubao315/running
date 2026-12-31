@@ -181,19 +181,19 @@
       },
       "2026": {
         "year": 2026,
-        "count": 126,
-        "distanceKm": 1881.5477699999997,
-        "seconds": 648090,
-        "paceSecondsPerKm": 344.4451479432808,
-        "hrCount": 126,
-        "hrAverage": 151.23290488431869,
-        "activeDays": 124,
+        "count": 136,
+        "distanceKm": 2040.8681999999997,
+        "seconds": 703592,
+        "paceSecondsPerKm": 344.7513171110217,
+        "hrCount": 136,
+        "hrAverage": 151.03930893694232,
+        "activeDays": 134,
         "firstDate": "2026-01-01",
-        "lastDate": "2026-11-26",
+        "lastDate": "2026-12-25",
         "longestStreak": 3,
         "currentStreak": 1,
-        "averageDistanceKm": 14.932918809523807,
-        "averageSeconds": 5143.571428571428
+        "averageDistanceKm": 15.00638382352941,
+        "averageSeconds": 5173.470588235294
       }
     }
   }

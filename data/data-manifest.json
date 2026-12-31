@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "site": "running",
-  "generated_at": "2026-11-28T09:18:38.535Z",
-  "source_checksum": "sha256:da314f9d42b237b19ea8aaf0f711e635dc09ab01209ffc8b892e8a75f1281394",
-  "source_count": 2044,
+  "generated_at": "2026-12-31T01:23:39.316Z",
+  "source_checksum": "sha256:a7606091804db0b0d55b525ffd0743cdcb83ba9bad6fc54942e184c646f70ee9",
+  "source_count": 2054,
   "stats_engine": "src/utils/runningStats.ts",
   "scopes": {
     "all": {
-      "activity_count": 2044,
-      "shard_count": 2044,
+      "activity_count": 2054,
+      "shard_count": 2054,
       "years": [
         "2026",
         "2025",
@@ -26,8 +26,8 @@
       "shards": [
         {
           "year": "2026",
-          "count": 126,
-          "checksum": "sha256:f99f14518300809018bb0746dd9028e5aab2a21d4a47a990dc4b48dfc7386b11"
+          "count": 136,
+          "checksum": "sha256:6056dd3cd5a1356b4eca2dce2305df01496696a293de475d394839e46e43aac8"
         },
         {
           "year": "2025",
@@ -86,23 +86,67 @@
         }
       ],
       "totals": {
-        "count": 2044,
-        "distanceKm": 24660.425935277566,
-        "seconds": 8192330,
-        "paceSecondsPerKm": 332.2055353586005,
-        "hrCount": 625,
-        "hrAverage": 148.20680940583057,
-        "activeDays": 1822,
+        "count": 2054,
+        "distanceKm": 24819.746365277562,
+        "seconds": 8247832,
+        "paceSecondsPerKm": 332.3092782099735,
+        "hrCount": 635,
+        "hrAverage": 148.2130013836915,
+        "activeDays": 1832,
         "firstDate": "2015-10-06",
-        "lastDate": "2026-11-26",
+        "lastDate": "2026-12-25",
         "longestStreak": 15,
         "currentStreak": 1,
-        "averageDistanceKm": 12.06478763956828,
-        "averageSeconds": 4007.989236790607
+        "averageDistanceKm": 12.083615562452563,
+        "averageSeconds": 4015.497565725414
       },
       "reconciliation": {
         "identical": true,
-        "engine": "src/utils/runningStats.ts"
+        "engine": "src/utils/runningStats.ts",
+        "totals": "exact",
+        "monthly": {
+          "months": 135,
+          "identical": true
+        },
+        "personalBests": {
+          "identical": true,
+          "proof": [
+            [
+              "5K",
+              9223370543300193000,
+              1451,
+              "2017-04-30"
+            ],
+            [
+              "10K",
+              243878438,
+              2703,
+              "2018-09-17"
+            ],
+            [
+              "Half Marathon",
+              118762340,
+              6062,
+              "2017-04-18"
+            ],
+            [
+              "Full Marathon",
+              1790290923000,
+              14348,
+              "2026-09-25"
+            ]
+          ]
+        },
+        "climb": {
+          "sum": 126451.60000000003,
+          "count": 1774,
+          "identical": true
+        },
+        "heartRate": {
+          "count": 635,
+          "average": 148.2130013836915,
+          "coveragePct": 30.9
+        }
       }
     }
   },
