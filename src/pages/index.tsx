@@ -33,6 +33,8 @@ import {
   buildDataset,
   buildYearSeries,
   computeTotals,
+  currentLocalYear,
+  extendYearSeries,
   filterRunsByScope,
   formatDistanceKm,
   formatNumber,
@@ -84,17 +86,18 @@ const Index = () => {
       : null;
   }, [urlState.date, careerTotals]);
 
+  const currentYear = currentLocalYear();
   const latestYearFromSummary = yearPoints.length
     ? yearPoints[yearPoints.length - 1].year
     : null;
 
-  // Open on the newest year with real records instead of all history. The
-  // year list comes from the build-time summary, so the year is right on the
-  // very first render even while that year's records are still downloading.
+  // Open on the current calendar year, not on the newest year with records:
+  // on Jan 1 no run exists yet, and defaulting to last year's data was the
+  // annual rollover bug. Deep links still take precedence.
   const [selectedYear, setSelectedYear] = useState(() => {
     if (deepLinkDate) return deepLinkDate.slice(0, 4);
     if (urlState.year) return urlState.year;
-    return latestYearFromSummary !== null ? String(latestYearFromSummary) : 'all';
+    return String(currentYear);
   });
   const [selectedMonth, setSelectedMonth] = useState<number | null>(() =>
     deepLinkDate ? Number(deepLinkDate.slice(5, 7)) : null
@@ -398,10 +401,13 @@ const Index = () => {
   // subset the summary cannot express, so compute from the loaded records
   // (quick filters only become reachable once everything is loaded).
   const yearSeries = useMemo(
-    () => (quickFilter ? buildYearSeries(baseRuns) : yearPoints),
-    [quickFilter, baseRuns, yearPoints]
+    () =>
+      quickFilter
+        ? buildYearSeries(baseRuns, currentYear)
+        : extendYearSeries(yearPoints, currentYear),
+    [quickFilter, baseRuns, yearPoints, currentYear]
   );
-  const latestYear = latestYearFromSummary ?? new Date().getFullYear();
+  const latestYear = Math.max(currentYear, latestYearFromSummary ?? 0);
   const calendarYear = selectedDate
     ? Number(selectedDate.slice(0, 4))
     : selectedMonth

@@ -24,6 +24,7 @@ import type { Activity } from '@/utils/utils';
 import careerSummaryJson from '../../public/data/career-summary.json';
 import yearlySummaryJson from '../../public/data/yearly-summary.json';
 import dataManifestJson from '../../public/data/data-manifest.json';
+import { currentLocalYear } from '@/utils/runningStats';
 
 export type YearStatus = 'idle' | 'loading' | 'ready' | 'missing' | 'error';
 
@@ -95,9 +96,17 @@ if (!scopeBlock) {
 const TIMEOUT_MS = 15000;
 const RETRY_DELAYS_MS = [1500, 4000];
 
-export const scopeYears: readonly string[] = [...scopeBlock.years].sort().reverse();
+// The current calendar year is part of the scope even before the first run of
+// January is synced: otherwise the year rollover waits for the first activity
+// instead of flipping on Jan 1. Its shard may not exist yet (see loadYear).
+const thisCalendarYear = String(currentLocalYear());
+export const scopeYears: readonly string[] = [
+  ...new Set([...scopeBlock.years, thisCalendarYear]),
+].sort().reverse();
+/** Newest year that actually has published records. */
+export const latestDataYear: number = Math.max(0, ...scopeBlock.years.map(Number));
 export const latestYear: string = scopeYears[0] ?? '';
-/** The year before the newest one: the goals card compares against it. */
+/** The two years the first screen loads: current calendar year + prior year. */
 export const recentYears: readonly string[] = scopeYears.slice(0, 2);
 
 const careerScope = career.scopes[DEFAULT_SCOPE];
@@ -179,9 +188,17 @@ const loadYear = async (year: string, attempt = 0): Promise<void> => {
     };
     const response = await fetch(urlFor(year), init as Parameters<typeof fetch>[1]);
     if (response.status === 404) {
-      // A missing shard is a data incident, not a network hiccup: no retry.
-      status.set(year, 'missing');
-      errors.set(year, `${year} 年分片不存在（404）`);
+      // A year after the newest published record (the current calendar year
+      // on Jan 1) legitimately has no shard yet: 0 runs is the truth, not a
+      // data incident. Any other missing shard stays a hard error, no retry.
+      if (Number(year) > latestDataYear) {
+        records.set(year, []);
+        status.set(year, 'ready');
+        errors.delete(year);
+      } else {
+        status.set(year, 'missing');
+        errors.set(year, `${year} 年分片不存在（404）`);
+      }
       publish();
       return;
     }

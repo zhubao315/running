@@ -27,6 +27,8 @@ const {
   formatPaceSeconds,
   formatDurationLong,
   computeGoalProgress,
+  currentLocalYear,
+  extendYearSeries,
 } = stats;
 
 const act = (over = {}) => ({
@@ -264,4 +266,26 @@ test('computeProvinceStats 聚合排序并跳过无省份记录', () => {
     { province: '上海市', count: 1, distanceKm: 12 },
   ]);
   assert.equal(provinces[0].distanceKm, 14.9);
+});
+
+test('跨年默认范围：当前年份取本地日历，不依赖最新运动记录', () => {
+  // 本地时区下 2027-01-01 00:30 仍属 2027，即使上一条记录停在 2026-12-25
+  assert.equal(currentLocalYear(new Date(2027, 0, 1, 0, 30)), 2027);
+  assert.equal(currentLocalYear(new Date(2026, 11, 31, 23, 30)), 2026);
+
+  const summary = [{ year: 2025, count: 2, distanceKm: 20 }, { year: 2026, count: 3, distanceKm: 30 }];
+  const extended = extendYearSeries(summary, 2027);
+  assert.deepEqual(extended.map((p) => p.year), [2025, 2026, 2027]);
+  assert.equal(extended[0].count, 2);
+  assert.equal(extended[2].count, 0);
+  assert.equal(extended[2].distanceKm, 0);
+  assert.equal(extended[2].firstDate, null);
+  assert.equal(extended[2].paceSecondsPerKm, null);
+  // 已包含当前年时不再重复追加
+  assert.equal(extendYearSeries(extended, 2027).length, 3);
+  // buildYearSeries 也支持把无记录年份补齐为零行
+  const runs = buildDataset([act({ run_id: 1, start_date_local: '2026-12-25 08:00:00' })]).runs;
+  const series = stats.buildYearSeries(runs, 2027);
+  assert.deepEqual(series.map((p) => p.year), [2026, 2027]);
+  assert.equal(series[1].count, 0);
 });

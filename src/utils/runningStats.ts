@@ -292,7 +292,37 @@ export const buildMonthSeries = (
     .map(([month, monthRuns]) => ({ month, ...computeTotals(monthRuns) }));
 };
 
-export const buildYearSeries = (runs: readonly RunRecord[]): YearPoint[] => {
+/**
+ * Calendar year in the same local-time convention as `computeGoalProgress`
+ * and `start_date_local`. Never derived from the newest activity: on Jan 1 the
+ * data still ends in the previous year, but the current scope must already be
+ * the new year.
+ */
+export const currentLocalYear = (today: Date = new Date()): number =>
+  new Date(today.getTime() - today.getTimezoneOffset() * 60000).getUTCFullYear();
+
+/**
+ * Extend a build-time year series with zero-filled rows up to `throughYear`.
+ * A new calendar year has no runs on Jan 1, yet the default scope, the year
+ * trend and the calendar must all know it exists (with honest zero totals)
+ * rather than falling back to last year's data.
+ */
+export const extendYearSeries = <T extends Totals & { year: number }>(
+  series: readonly T[],
+  throughYear: number
+): T[] => {
+  const out = [...series];
+  const last = out.length ? out[out.length - 1].year : throughYear;
+  for (let year = last + 1; year <= throughYear; year += 1) {
+    out.push({ ...computeTotals([]), year } as T);
+  }
+  return out;
+};
+
+export const buildYearSeries = (
+  runs: readonly RunRecord[],
+  throughYear?: number
+): YearPoint[] => {
   const years = availableYears(runs);
   if (!years.length) return [];
 
@@ -303,8 +333,9 @@ export const buildYearSeries = (runs: readonly RunRecord[]): YearPoint[] => {
     else byYear.set(run.year, [run]);
   }
 
+  const end = Math.max(years[years.length - 1], throughYear ?? 0);
   const out: YearPoint[] = [];
-  for (let year = years[0]; year <= years[years.length - 1]; year += 1) {
+  for (let year = years[0]; year <= end; year += 1) {
     out.push({ year, ...computeTotals(byYear.get(year) ?? []) });
   }
   return out;
